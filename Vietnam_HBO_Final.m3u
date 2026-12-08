@@ -9,17 +9,13 @@ http://113.22.22.188:1234/udp/225.1.4.209:30120
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",ANIMAL PLANET
 #EXTVLCOPT:http-user-agent=VAVOO/2.6
-http://138.226.249.33:8008/sunshine/K36zder6lkDLwdpKdu7NW4_ddRFwdl0_0rvSHisvoMTMVdvmoTncSLUrWn3qDUTTwmGoL3lKzyFxQOJh-z2sP_nDtEHAyZIw-x3wlwSR4ESBmBP_i5eP403i9DE8xrDrlIAmIGeR8CLqkiO68uJrBV-zqkgW8X6RiiksfVNH_T6x-c9CT0wb6ZVMrhktgG0JzPDbw-oY6NU2c1kNqy16bUSyy7y-3rDQY85WCoEugbUmQW5a3ZxfLRNaEwgM85J_/hls/index.m3u8
+http://185.244.37.56:8008/sunshine/bv4lXiX6khr55nkTmgl5qeJieYYJX9fHgaFykB0xpo3_-gPNWijVDYIRJT0iavSgnSLhOkjpI2IONCLhUMDfht5iBTao3QjUTb75cxZdb9k5lGGO9H2qaf_ihd_Lta0BGPfz_yY-_0Ouwn0Z6GdCAd16vVP5OS3qx3PSNNtu8mBqIHDEFnNfn7VC4cGKYijvQQ6jXqgAc-Tn6wvKDvWi3j5KcoyUC9IToOBGVcuwLcP0x-WOgKtUczj8WFbnyKlr/hls/index.m3u8
 
 #EXTINF:-1 tvg-id="ANIMAL PLANET" group-title="Kenh Giai Tri" tvg-logo="https://1000logos.net/wp-content/uploads/2023/01/Animal-Planet-logo.png",ANIMAL PLANET
 http://217.20.112.199:8888/animalplanet/index.m3u8
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",ANIMAL PLANET
 http://31.43.191.125:8080/restream/restream/34589
-
-#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",ANIMAL PLANET
-#EXTVLCOPT:http-user-agent=VAVOO/2.6
-http://31.43.191.140:8008/sunshine/l490sy5_z5qykf3ujw3BiHXPxfGBCutJOLtwX5t24edcqywvEzdjIlPfnj2iYXRdUZlgQ26HKuvzwxL8sQvccLmIQb9aAUhm5xSu0_8vVPAq96tbUzC_9ZXH8iK1Nkccg3q_ih3Qx5jNhtJkzYtphVmrL1M7q4Nstrc5gX9mPcnjMgZawP9aGtxaOnpEfzW2WTQe72O9HUh5EdVjDib2lvMktH8ilbdJt8IjJSTLy2pZKzupqcfPjHYd4ioPQOTG/hls/index.m3u8
 
 #EXTINF:-1 tvg-id="animalhd" group-title="Kenh Giai Tri" tvg-logo="https://i.imgur.com/TBgGuJy.png",ANIMAL PLANET
 http://khaitv.giize.com:8090/225.1.1.231:30120?pkt_size=1316&buffer_size=5000000
@@ -65,6 +61,10 @@ https://www.vavoo.to/play/75666354/index.m3u8
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",ANIMAL PLANET
 https://www.vavoo.to/play/967928593/index.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",ANIMAL PLANET
+#EXTVLCOPT:http-user-agent=VAVOO/2.6
+https://ysahwcw3awufuoc.fu8oefd4v2dvlmaarur6crfp.com/sunshine/elRoBM6Odr9ZKB7mVdZrXMNVeIim2VKRgf3Za4I2gs6y1N9sRvhgmh6aMhSxA_-VLc_KA1yPnQXgb3wY9C_zE4W2ev6jRESObXXx4WocpI9A6bdtW5O-MGQW3cHhHX9yw_VTTSy6OzU6kmLLF1fUQWnL4ahLN44isWmrl39d7SL_boLMATTNuvPRM4EN8gnmvIImU2zN8y0jllkKvP9DLiVi7DPxMeXj86h_UTgvv-VzfM7FeRQbsEZ5FRWnSDLw/hls/index.m3u8
 
 #EXTINF:-1 tvg-id="animalplanethd.in" group-title="Kenh Giai Tri" tvg-logo="http://logo.opplextv.com/logo/4Klogo.png",ANIMAL PLANET 4K
 https://xfireflix.fun/file/opplex/stream.m3u8?id=109975&e=.m3u8
@@ -420,7 +420,7 @@ https://drk6xq0vhn.gpcdn.net/live/animal_planet_hd_abr/index.m3u8
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",Animal Planet India
 https://drk6xq0vhn.gpcdn.net/live/animal_planet_sd_abr/index.m3u8
 
-#EXTINF:-1 tvg-id="AnimalPlanet.ru@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png",Animal Planet Russia 1080p rus1 Russian Documentary  1080P
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",Animal Planet Russia
 http://stream.mcquack.net/114/index.m3u8
 
 #EXTINF:-1 tvg-id="animalplanet.br" group-title="Kenh Giai Tri",Animal Planet SD
@@ -434,11 +434,11 @@ http://23.239.31.26:8989/animalplanet/index.m3u8
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",BOX HITS
 #EXTVLCOPT:http-user-agent=VAVOO/2.6
-http://185.156.74.195:8008/sunshine/mfGXhgm5oucK_W0pC-w5q9x-hAPnx6VpLou9Uum-ghtbXA7ZX8nixrkUVbeWdpwqdiAnOuk9-Wl8jNdKI2yvNDkM5MqG5wFLcOOaIiVIj1q5W18fYOHd_aXRa--uNVYkIbXWz2Ez_SlNqBVcRvjy4g99JCaHt2bP4r8WOhT2ibhA0Jz4UPUIxpL7tSZVrmMBpXclO8tcpWfhcvuTukBExoowA_GRH53x9oJHFUZywliyEzwBbq-KOyZvnrh7FAAs/hls/index.m3u8
+http://109.205.187.150:8008/sunshine/Y-r1B6U-7zm5e4oDLxb90EEF1gLo5TPieF_O_TIpjIXHJZ3-v4IhxOZKGbs-cdN6n-Q5RezahisN3a1kXq3zTVS__r_YQTRH5oLIuDeiqpDmrCnwuzqKt9vKOGhCZjq7Hs1JKa0gONRytvG0e23HBMILc34ZGt5W7gJfsoTCpwmJhc1iAYZSECVnfU1QkJCLrdJtFryKztmgAyAfYx9yVTABu_RIYUd0CcQbtk4-hX2PcORuEuuWNDDIICdCAc7w/hls/index.m3u8
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",BOX HITS
 #EXTVLCOPT:http-user-agent=VAVOO/2.6
-http://31.43.191.202:8008/sunshine/BzXz5Nq-7TjcJezAjAujT8uGJjEfkFrNnBOTORoF2-mAxj1OSg-dbBxJ4r3OpUfbtuH9Bfk22Eldxt0SrArtDY8tt_jcXZmnywhVARHpQajTIMBw4bia-nb0Du13VgHxtjee-lzvQrfJPDSIb6Rtwk32LqCgQLfJ7JbqxxPMwZiKyzkjPdztakjmskx-LrDeqotU46JPi0103h2jDcyGp242mgumwMdilV45tInpVNguwOum_3v3RlGW3fKx37mj/hls/index.m3u8
+http://109.205.187.150:8008/sunshine/bhpuJ0an3KXSJ9N9R7d4IR8fx8IgSxN5xQktQN-DuvQld3gJy0srfRQfVkEuhvlmuQ5CNkmjN6O2qH9yXKkdB1disYissWbp52Lq2bt_o2eQm-xiQuddAbIsWG6tdJ9WxaK1cqz4tUIWej12uBGkMQ1FQM7VhlL1jVQzJw8Ftr_rGY6cG4_Oitu1tQJAXBxxXjZMK7Q4sa0NRgbYYUXFEyrMfI85PPb37DkOObc5CFxYLg9T_IYiQjycFd28sEER/hls/index.m3u8
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",BOX HITS
 https://www.vavoo.to/play/3563312584/index.m3u8
@@ -590,7 +590,7 @@ http://10.0.0.1:9999/udp/225.1.1.142:30120
 #EXTINF:-1 tvg-id="cinemaworld" group-title="Kenh Giai Tri" tvg-logo="https://i.imgur.com/vFVxJx4.png",Cinema World HD 8Mbps
 http://khaitv.giize.com:8090/225.1.1.142:30120
 
-#EXTINF:-1 tvg-id="cinemaworld" group-title="Kenh Giai Tri" tvg-logo="https://i.imgur.com/vFVxJx4.png",Cinema World HD 8Mbps
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="https://i.imgur.com/vFVxJx4.png",Cinema World HD 8Mbps
 udp://@225.1.1.142:30120
 
 #EXTINF:-1 tvg-id="405" group-title="Kenh Giai Tri" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/5/54/Cinemax_2011_%28Yellow%29.svg/revision/latest?cb=20201205114958",Cinemax
@@ -738,7 +738,7 @@ http://113.22.22.188:1234/udp/225.1.4.24:30120
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="https://logo.huhu.to/logo?c=4155381642.png",DISCOVERY CHANNEL
 #EXTVLCOPT:http-user-agent=VAVOO/2.6
-http://185.156.74.190:8008/sunshine/vk80VFXacgdr5ecyw9WOrxunw--f8q9rDhpmpBKiIleuPZ-h7_XbUJyvYFI0pJX90G_o3pKfWh1ookyavYQPcBiXWQYcKtGEWPaFZ9S4pm0qoZcXuq5svQQwU6nUwwcqqIEOawc3IUqhped_8wzKVXokoUCT4OGXGoPPmb--M7F2OdXEYq0NisqUa9aFJppBL494oqodMSUM1Z3abPBH-NHz0nISLOUQfj3wEggc6CCC9ZqV0qO41mjQwEqr6-8H/hls/index.m3u8
+http://185.244.37.56:8008/sunshine/nrHAIjuToW3KpV8mAJtA4cLOkyU2fjle-Tk_E7iMC9LZtdaw7uVrLMXKwU9NWxdmsEf1V588NiTcjpacjPPxZA9PHyzA1kKjJdR39yEggfC12JTZ1EhzureEZ8XbAlVmahm3Lnuh2UkUhxy-GtVkoYwlp92P6nABpif7kK10KMRJeRmfvEqRA0W5tS68BvfXKeaCf3z2sigQ2Hsl33ornkny-CKgNW-NWV9cF7fZRTdjzRwnQgpAP80Kp1wRFJi1/hls/index.m3u8
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",DISCOVERY CHANNEL
 http://190502.tomtv.eu:80/GokmenS947/5rr53m3b8c/264
@@ -1012,6 +1012,9 @@ http://213.91.179.28:8000/play/a044
 #EXTINF:-1 tvg-id="DiscoveryChannel.cz@SD" group-title="Kenh Giai Tri" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/2/27/Discovery_Channel_2019_symbol.svg/revision/latest?cb=20210804150956",Discovery Channel Czech Republic
 http://88.212.15.50/live/test_discovery_hd_hevc/playlist.m3u8
 
+#EXTINF:-1 tvg-id="DiscoveryChannel.dk@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png",Discovery Channel Denmark dan1 Danish Entertainment
+https://bygeremixd.alwaysdata.net/huhu/huhusito.php?id=3051100732
+
 #EXTINF:-1 tvg-id="discoverchannel.br" group-title="Kenh Giai Tri",Discovery Channel FHD
 http://vorlcdn.online:80/live/882967099/373681589/17639.ts
 
@@ -1070,7 +1073,7 @@ http://46.149.222.219:18002/discoverychannel
 #EXTINF:-1 tvg-id="DiscoveryChannel.ro@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png",Discovery Channel Romania 576i ron1 Romanian Entertainment
 https://rundle.tv/proxy5.php?src=https://saruman1.tharen001.cfd/disco/usergenrxljmx9su.m3u8
 
-#EXTINF:-1 tvg-id="DiscoveryChannel.ru@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png",Discovery Channel Russia 1080p rus1 Russian Entertainment  1080P
+#EXTINF:-1 tvg-id="DiscoveryChannel.ru@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png",Discovery Channel Russia 1080p  1080P
 http://stream.mcquack.net/177/index.m3u8
 
 #EXTINF:-1 tvg-id="discoverchannel.br" group-title="Kenh Giai Tri",Discovery Channel SD
@@ -1197,7 +1200,7 @@ udp://@225.1.4.20:30120
 #EXTINF:-1 tvg-id="1828813" group-title="Kenh Giai Tri",FASHION TV SD
 http://vorlcdn.online:80/live/882967099/373681589/1828813.ts
 
-#EXTINF:-1 tvg-id="Fashion.ua@SD" group-title="Kenh Giai Tri" tvg-logo="https://ukrtvr.org/images/%D1%82%D0%B5%D0%BB%D0%B5%D0%B2%D0%B5%D0%B6%D1%96/%D1%81%D1%82%D0%B0%D1%80%D1%96_%D0%BB%D0%BE%D0%B3%D0%BE/FASHION%20TV%20UKRAINE/FASHION%20TV%20UKRAINE.png",Fashion 1080p ukr1 Ukrainian Undefined  1080P
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",Fashion
 http://stream.mcquack.net/288/index.m3u8
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",Fashion 4K
@@ -1217,6 +1220,9 @@ http://entertainment.ashttp9.visionip.tv/live/visiontvuk-entertainment-edgytv-hs
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",Fashion TV
 http://fash1043.cloudycdn.services/slive/_definst_/ftv_paris_adaptive.smil/chunklist.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",Fashion TV
+http://stream.mcquack.net/287/index.m3u8
 
 #EXTINF:-1 tvg-id="FTV.my" group-title="Kenh Giai Tri" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/0/0e/FASHION_TV_2017.png/revision/latest?cb=20191026175440",Fashion TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 15; 23129RA5FL Build/AQ3A.240829.003; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/134.0.6998.39 Mobile Safari/537.36
@@ -1247,9 +1253,6 @@ https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/ftv.smil/manifest.mpd
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",Fashion TV 1080p  1080P
 https://amg01546-ftv-fashiontv-xiaomi-i9oiw.amagi.tv/playlist/amg01546-ftv-fashiontv-xiaomi/cb553d1c7f6c648a9cd43e63d6ef42a1df246ffc087a8d6933fb4b926bc10f41e2e5af97b20cac7822fb0fd87f0b66413925924d8b2245d8d964a85a243e517e9b99ac7bc0894e50e98d1f5d7fe0214143ea0b15d7230624daba57098068ed345442ed0f230f33d5bb44fe7001cd86028b7a7f8bf9df03404765676ba61ccf9224c3edd42714983dff932372a75e26c7199604e6368ff19702cf69b66cc1168caa34b8f2aeb446b71b4126c24d9bea0f7fe99678b3833797c9936876a87e235f116f01c2f9a363339c4e4f50f9b09ef135bf5bf9802b856f20a840b67bc466c43af14993f347a4a8b5cb0d1677f49f1b7331fab4f1c4ab7c73b16ff0a7a9fa767f92f9660b2da05ad12c2f3787ee8b43f6a53ba2f675cbe5134c52a9bc4c988fbd90e0b69930e70cc4d3f18a33475a23211a9651ad8868c96990389fc71d25535a57effd71c195d24a3f7245e5d1068c0b7a59ba476818d45d9943b3e94b79be6c7b8eb0c18add5701/188/1920x1080_4716800/index.m3u8
-
-#EXTINF:-1 tvg-id="FashionTV.ua@SD" group-title="Kenh Giai Tri" tvg-logo="https://i.imgur.com/Bk7W39G.png",Fashion TV 1080p eng5 English Lifestyle  1080P
-http://stream.mcquack.net/287/index.m3u8
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",Fashion TV 720p  720P
 https://amg01546-ftv-fashiontv-xiaomi-i9oiw.amagi.tv/playlist/amg01546-ftv-fashiontv-xiaomi/cb553d1c7f6c648a9cd43e63d6ef42a1df246ffc087a8d6933fb4b926bc10f41e2e5af97b20cac7822fb0fd87f0b66413925924d8b2245d8d964a85a243e517e9b99ac7bc0894e50e98d1f5d7fe0214143ea0b15d7230624daba57098068ed345442ed0f230f33d5bb44fe7001cd86028b7a7f8bf9df03404765676ba61ccf9224c3edd42714983dff932372a75e26c7199604e6368ff19702cf69b66cc1168caa34b8f2aeb446b71b4126c24d9bea0f7fe99678b3833797c9936876a87e235f116f01c2f9a363339c4e4f50f9b09ef135bf5bf9802b856f20a840b67bc466c43af14993f347a4a8b5cb0d1677f49f1b7331fab4f1c4ab7c73b16ff0a7a9fa767f92f9660b2da05ad12c2f3787ee8b43f6a53ba2f675cbe5134c52a9bc4c988fbd90e0b69930e70cc4d3f18a33475a23211a9651ad8868c96990389fc71d25535a57effd71c195d24a3f7245e5d1068c0b7a59ba476818d45d9943b3e94b79be6c7b8eb0c18add5701/188/1280x720_2657600/index.m3u8
@@ -1349,7 +1352,8 @@ http://113.22.22.188:1234/udp/225.1.4.90:30120
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",HBO
 http://122.117.71.103:8556/http/61.222.53.250:8081/hls/71/813/ch41.m3u8
 
-#EXTINF:-1 tvg-id="hbohd" group-title="Kenh Giai Tri" tvg-logo="https://cdn.hqth.me/logo/thumbs/185.png",HBO
+#EXTINF:-1 tvg-id="hbohd" group-title="Kenh Giai Tri" tvg-logo="http://cdn.hqth.me/logo/thumbs/185.png",HBO
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36
 http://125hvt.ddns.net:21585/hbo/index.m3u8
 
 #EXTINF:-1 tvg-id="401" group-title="Kenh Giai Tri" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/1/1c/HBO_White.svg/revision/latest?cb=20251215051310",HBO
@@ -1826,7 +1830,7 @@ http://solution01.com:8080/27TakDayi/AnhF84xD7C/94152?output=ts
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",NATIONAL GEOGRAPHIC
 #EXTVLCOPT:http-user-agent=VAVOO/2.6
-https://dh1d0x4vhplnwwy.fu8oefd4v2dvlmaarur6crfp.com/sunshine/AsL9pgoSN8R5ePAQDfRaPN4p171vAvBXmbwyKb8iIykERsbuawB1HqwZOBPvoh3VOgyL8i5xx5Vw5ha0zWvBIhVEONLzofg-0xmArz-Qqsqb2ztp5LpRix-_Wo-EnrTcjMZ56iFJq56urPEGy5yip6Xh0FM0JlgvVokDDClkWzC9u-gO7E7WeTip28o0op8s3Wq-Bpy_Y2wjFAVR1a5yfZDpV4ZBW6oZwa8Jl7WK7G1tgl0I4J6E57scMp38z4hQ/hls/index.m3u8
+https://dh1d0x4vhplnwwy.fu8oefd4v2dvlmaarur6crfp.com/sunshine/8Lz8YXSYdrmkeUIJESYeY_Rv082JVc-kdfP-HaZpwbWOsaF-5C67WgW5kDpU-t3wxbb30Dr1r0EEICl5UV4VwcVYUcEFabds64qzJpid4H1Cnc1O4A1Q9hwX2svu5MDcBhBBE6umYmreZUsApkzVG_A_WxBc-yDroFLvF6e6uqpbRlEPG1FuZZLjXBztwBq0CCxjA68-52Ks2WSGgQonqnQ2mHwHqhgZpoDJFt_F9O_HItXj1QXzGcG0LA7IdZyo/hls/index.m3u8
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",NATIONAL GEOGRAPHIC
 https://www.vavoo.to/play/312370955/index.m3u8
@@ -1884,6 +1888,9 @@ http://supersonictv.live:8080/611366/682256/22124
 
 #EXTINF:-1 tvg-id="NationalGeographic.hr@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",National Geographic Croatia 1080p hrv1 Croatian Documentary  1080P
 http://176.61.157.250/NationalGeographic/index.m3u8
+
+#EXTINF:-1 tvg-id="NationalGeographic.dk@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",National Geographic Denmark dan1 Danish Documentary
+https://bygeremixd.alwaysdata.net/huhu/huhusito.php?id=31467150
 
 #EXTINF:-1 tvg-id="NationalGeographic.fi@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",National Geographic Finland 720p Geoblocked  720P
 https://live-fi.tvkaista.net/national-geographic/live.m3u8?hd=true
@@ -2177,9 +2184,6 @@ https://live.fptplay53.net/fnxhd1/vtv1hd_vhls.smil/chunklist_b5000000.m3u8
 https://live.fptplay53.net/live/media/vtv1/live247-hls-avc/index.m3u8
 
 #EXTINF:-1 tvg-id="vtv1hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/nfkmvAY.png",VTV1
-https://live.fptplay53.net/live/media/vtv1/live247-hls-avc/vtv1.m3u8
-
-#EXTINF:-1 tvg-id="vtv1hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/nfkmvAY.png",VTV1
 https://livecdn.fptplay.net/live/media/vtv1/live247-hls-avc/index.m3u8
 
 #EXTINF:-1 tvg-id="vtv1" group-title="Kenh VTV" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtv1/KenhCoBan.png",VTV1
@@ -2187,6 +2191,9 @@ https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtv1/KenhCoBan.m3u8
 
 #EXTINF:-1 tvg-id="" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/nfkmvAY.png",VTV1
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv1/master.m3u8
+
+#EXTINF:-1 tvg-id="vtv1hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/nfkmvAY.png",VTV1 FPT Play
+https://live.fptplay53.net/live/media/vtv1/live247-hls-avc/vtv1.m3u8
 
 #EXTINF:-1 tvg-id="" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/MvdzZwM.png",VTV1 HD
 http://10.0.0.1:9999/udp/225.1.3.241:30120
@@ -2221,7 +2228,7 @@ http://homelab.nguyenvinh.id.vn:9981/stream/channelid/398696624?auth=PcetW49VQ.G
 #EXTINF:-1 tvg-id="vtv1hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/nfkmvAY.png",VTV1 HD 85Mbps
 http://khaitv.giize.com:8090/225.1.3.1:30120
 
-#EXTINF:-1 tvg-id="vtv1hd" group-title="Kenh VTV" tvg-logo="https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV1.png",VTV1 HD 85Mbps
+#EXTINF:-1 tvg-id="vtv1hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/nfkmvAY.png",VTV1 HD 85Mbps
 udp://@225.1.3.1:30120
 
 #EXTINF:-1 tvg-id="vtv1hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/nfkmvAY.png",VTV1 HD 8Mbps
@@ -2319,7 +2326,7 @@ http://homelab.nguyenvinh.id.vn:9981/stream/channelid/1478248429?auth=PcetW49VQ.
 #EXTINF:-1 tvg-id="vtv2hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/BVwi3K3.png",VTV2 HD 85Mbps
 http://khaitv.giize.com:8090/225.1.3.5:30120
 
-#EXTINF:-1 tvg-id="vtv2hd" group-title="Kenh VTV" tvg-logo="https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV2.png",VTV2 HD 85Mbps
+#EXTINF:-1 tvg-id="vtv2hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/BVwi3K3.png",VTV2 HD 85Mbps
 udp://@225.1.3.5:30120
 
 #EXTINF:-1 tvg-id="vtv2hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/BVwi3K3.png",VTV2 HD 8Mbps
@@ -2414,7 +2421,7 @@ http://homelab.nguyenvinh.id.vn:9981/stream/channelid/2093032627?auth=PcetW49VQ.
 #EXTINF:-1 tvg-id="vtv3hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/7rLCvgS.png",VTV3 HD 85Mbps
 http://khaitv.giize.com:8090/225.1.3.2:30120
 
-#EXTINF:-1 tvg-id="vtv3hd" group-title="Kenh VTV" tvg-logo="https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV3.png",VTV3 HD 85Mbps
+#EXTINF:-1 tvg-id="vtv3hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/7rLCvgS.png",VTV3 HD 85Mbps
 udp://@225.1.3.2:30120
 
 #EXTINF:-1 tvg-id="vtv3hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/7rLCvgS.png",VTV3 HD 8Mbps
@@ -2507,7 +2514,7 @@ http://homelab.nguyenvinh.id.vn:9981/stream/channelid/1215538992?auth=PcetW49VQ.
 #EXTINF:-1 tvg-id="vtv4hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/9zVTtsA.png",VTV4 HD 85Mbps
 http://khaitv.giize.com:8090/225.1.3.6:30120
 
-#EXTINF:-1 tvg-id="vtv4hd" group-title="Kenh VTV" tvg-logo="https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV4.png",VTV4 HD 85Mbps
+#EXTINF:-1 tvg-id="vtv4hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/9zVTtsA.png",VTV4 HD 85Mbps
 udp://@225.1.3.6:30120
 
 #EXTINF:-1 tvg-id="vtv4hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/9zVTtsA.png",VTV4 HD 8Mbps
@@ -2591,7 +2598,7 @@ http://homelab.nguyenvinh.id.vn:9981/stream/channelid/23821500?auth=PcetW49VQ.Gr
 #EXTINF:-1 tvg-id="vtv5hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/7qPKNFU.png",VTV5 HD 85Mbps
 http://khaitv.giize.com:8090/225.1.3.4:30120
 
-#EXTINF:-1 tvg-id="vtv5hd" group-title="Kenh VTV" tvg-logo="https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV5.png",VTV5 HD 85Mbps
+#EXTINF:-1 tvg-id="vtv5hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/7qPKNFU.png",VTV5 HD 85Mbps
 udp://@225.1.3.4:30120
 
 #EXTINF:-1 tvg-id="vtv5hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/7qPKNFU.png",VTV5 HD 8Mbps
@@ -2612,7 +2619,7 @@ http://khaitv.giize.com:8090/225.1.1.131:30120
 #EXTINF:-1 tvg-id="" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/7qPKNFU.png",VTV5 HD 8Mbps
 http://khaitv.giize.com:8090/225.1.4.5:30120
 
-#EXTINF:-1 tvg-id="vtv5hd" group-title="Kenh VTV" tvg-logo="https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV5.png",VTV5 HD 8Mbps
+#EXTINF:-1 tvg-id="vtv5hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/7qPKNFU.png",VTV5 HD 8Mbps
 udp://@225.1.1.131:30120
 
 #EXTINF:-1 tvg-id="" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/7qPKNFU.png",VTV5 HD 8Mbps
@@ -2698,7 +2705,7 @@ http://homelab.nguyenvinh.id.vn:9981/stream/channelid/5778605?auth=PcetW49VQ.Gr1
 #EXTINF:-1 tvg-id="vtv5hdtnb" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/mIUWkDx.png",VTV5 Ty Nam B HD 85Mbps
 http://khaitv.giize.com:8090/225.1.3.42:30120
 
-#EXTINF:-1 tvg-id="vtv5hdtnb" group-title="Kenh VTV" tvg-logo="https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV5_TNB.png",VTV5 Ty Nam B HD 85Mbps
+#EXTINF:-1 tvg-id="vtv5hdtnb" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/mIUWkDx.png",VTV5 Ty Nam B HD 85Mbps
 udp://@225.1.3.42:30120
 
 #EXTINF:-1 tvg-id="vtv5hdtnb" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/mIUWkDx.png",VTV5 Ty Nam B HD 8Mbps
@@ -2749,7 +2756,7 @@ http://homelab.nguyenvinh.id.vn:9981/stream/channelid/987931107?auth=PcetW49VQ.G
 #EXTINF:-1 tvg-id="vtv5hdtn" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/R8c2swd.png",VTV5 Ty Nguyn HD 85Mbps
 http://khaitv.giize.com:8090/225.1.3.30:30120
 
-#EXTINF:-1 tvg-id="vtv5hdtn" group-title="Kenh VTV" tvg-logo="https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV5_TN.png",VTV5 Ty Nguyn HD 85Mbps
+#EXTINF:-1 tvg-id="vtv5hdtn" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/R8c2swd.png",VTV5 Ty Nguyn HD 85Mbps
 udp://@225.1.3.30:30120
 
 #EXTINF:-1 tvg-id="vtv5hdtn" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/R8c2swd.png",VTV5 Ty Nguyn HD 8Mbps
@@ -2761,7 +2768,7 @@ http://homelab.nguyenvinh.id.vn:9981/stream/channelid/1512985810?auth=PcetW49VQ.
 #EXTINF:-1 tvg-id="vtv5hdtn" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/R8c2swd.png",VTV5 Ty Nguyn HD 8Mbps
 http://khaitv.giize.com:8090/225.1.1.108:30120
 
-#EXTINF:-1 tvg-id="vtv5hdtn" group-title="Kenh VTV" tvg-logo="https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV5_TN.png",VTV5 Ty Nguyn HD 8Mbps
+#EXTINF:-1 tvg-id="vtv5hdtn" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/R8c2swd.png",VTV5 Ty Nguyn HD 8Mbps
 udp://@225.1.1.108:30120
 
 #EXTINF:-1 tvg-id="vtv6hd" group-title="Kenh VTV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/VTV6_logo_2026_final.svg/1920px-VTV6_logo_2026_final.svg.png",VTV6
@@ -2876,7 +2883,7 @@ http://homelab.nguyenvinh.id.vn:9981/stream/channelid/1385618848?auth=PcetW49VQ.
 #EXTINF:-1 tvg-id="vtv7hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/AgamSNe.png",VTV7 HD 85Mbps
 http://khaitv.giize.com:8090/225.1.3.15:30120
 
-#EXTINF:-1 tvg-id="vtv7hd" group-title="Kenh VTV" tvg-logo="https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV7.png",VTV7 HD 85Mbps
+#EXTINF:-1 tvg-id="vtv7hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/AgamSNe.png",VTV7 HD 85Mbps
 udp://@225.1.3.15:30120
 
 #EXTINF:-1 tvg-id="vtv7hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/AgamSNe.png",VTV7 HD 8Mbps
@@ -2964,7 +2971,7 @@ http://homelab.nguyenvinh.id.vn:9981/stream/channelid/435035386?auth=PcetW49VQ.G
 #EXTINF:-1 tvg-id="vtv8hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/lpcltL9.png",VTV8 HD 85Mbps
 http://khaitv.giize.com:8090/225.1.3.11:30120
 
-#EXTINF:-1 tvg-id="vtv8hd" group-title="Kenh VTV" tvg-logo="https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV8.png",VTV8 HD 85Mbps
+#EXTINF:-1 tvg-id="vtv8hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/lpcltL9.png",VTV8 HD 85Mbps
 udp://@225.1.3.11:30120
 
 #EXTINF:-1 tvg-id="vtv8hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/lpcltL9.png",VTV8 HD 8Mbps
@@ -3033,6 +3040,9 @@ https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv9/master.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36
 https://vips-livecdn.fptplay.net/live/media/vtv9/live247-hls-avc/vtv9.m3u8
 
+#EXTINF:-1 tvg-id="vtv9hd" group-title="Kenh VTV" tvg-logo="https://i.ibb.co/kVGhG81z/vtv9.png",VTV9 HD
+https://rg.pipitv,top/vtv9
+
 #EXTINF:-1 tvg-id="" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/Ex1VkGQ.png",VTV9 HD 4Mbps
 http://10.0.0.1:9999/udp/225.1.4.8:30120
 
@@ -3057,7 +3067,7 @@ http://homelab.nguyenvinh.id.vn:9981/stream/channelid/443589001?auth=PcetW49VQ.G
 #EXTINF:-1 tvg-id="vtv9hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/Ex1VkGQ.png",VTV9 HD 85Mbps
 http://khaitv.giize.com:8090/225.1.3.9:30120
 
-#EXTINF:-1 tvg-id="vtv9hd" group-title="Kenh VTV" tvg-logo="https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV9.png",VTV9 HD 85Mbps
+#EXTINF:-1 tvg-id="vtv9hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/Ex1VkGQ.png",VTV9 HD 85Mbps
 udp://@225.1.3.9:30120
 
 #EXTINF:-1 tvg-id="vtv9hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/Ex1VkGQ.png",VTV9 HD 8Mbps
@@ -3069,13 +3079,13 @@ http://homelab.nguyenvinh.id.vn:9981/stream/channelid/1425175326?auth=PcetW49VQ.
 #EXTINF:-1 tvg-id="vtv9hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/Ex1VkGQ.png",VTV9 HD 8Mbps
 http://khaitv.giize.com:8090/225.1.1.128:30120
 
-#EXTINF:-1 tvg-id="vtv9hd" group-title="Kenh VTV" tvg-logo="https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV9.png",VTV9 HD 8Mbps
+#EXTINF:-1 tvg-id="vtv9hd" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/Ex1VkGQ.png",VTV9 HD 8Mbps
 udp://@225.1.1.128:30120
 
 #EXTINF:-1 tvg-id="vietnamtoday" group-title="Kenh VTV" tvg-logo="https://vtvgo-assets.vtvdigital.vn/assets/images/v2/channel/20250905/2025090515/S1CWNGr2gI-VIETNAMTODAY-THUMBNAIL-KENHVTVgo-500x281.webp",VietNam Today
 https://amagi-live.ondemandkorea.com/amgplt0456.m3u8
 
-#EXTINF:-1 tvg-id="" group-title="Kenh VTV" tvg-logo="https://vtvgo-assets.vtvdigital.vn/assets/images/v2/channel/20250905/2025090515/S1CWNGr2gI-VIETNAMTODAY-THUMBNAIL-KENHVTVgo-500x281.webp",VietNam Today
+#EXTINF:-1 tvg-id="vietnamtoday" group-title="Kenh VTV" tvg-logo="https://vtvgo-assets.vtvdigital.vn/assets/images/v2/channel/20250905/2025090515/S1CWNGr2gI-VIETNAMTODAY-THUMBNAIL-KENHVTVgo-500x281.webp",VietNam Today
 https://live.fptplay53.net/fnxhd1/vntoday_vhls.smil/chunklist.m3u8
 
 #EXTINF:-1 tvg-id="vietnamtoday" group-title="Kenh VTV" tvg-logo="https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/VietnamToday.jpg",Vietnam Today
