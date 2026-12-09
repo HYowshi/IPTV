@@ -9,7 +9,7 @@ http://113.22.22.188:1234/udp/225.1.4.209:30120
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",ANIMAL PLANET
 #EXTVLCOPT:http-user-agent=VAVOO/2.6
-http://185.244.37.56:8008/sunshine/bv4lXiX6khr55nkTmgl5qeJieYYJX9fHgaFykB0xpo3_-gPNWijVDYIRJT0iavSgnSLhOkjpI2IONCLhUMDfht5iBTao3QjUTb75cxZdb9k5lGGO9H2qaf_ihd_Lta0BGPfz_yY-_0Ouwn0Z6GdCAd16vVP5OS3qx3PSNNtu8mBqIHDEFnNfn7VC4cGKYijvQQ6jXqgAc-Tn6wvKDvWi3j5KcoyUC9IToOBGVcuwLcP0x-WOgKtUczj8WFbnyKlr/hls/index.m3u8
+http://138.226.249.33:8008/sunshine/O2Tc3Jaq_KSedJIdqGYFA_Fa4QbyK2CpXiAVtsI35nj7_AcRAzcN68awftT-0sy5I_hQF1OMydG2sLQgf-N65xr62P0SgGmQ7LkfMnHqEDLNeVpx3emZMHIGpoW78tjnOLO3gaMt6hWUotbKRwXlc0QA6OkybnUaN_Au2qBQtQvrhWUiwOSmtMINd58TkweKncFxNCjb3fQ3Q7gqjAMUiOKO3ZoB6RT4bc0rtIcwXZx0Og33dLOo3B6PNWLCGD0u/hls/index.m3u8
 
 #EXTINF:-1 tvg-id="ANIMAL PLANET" group-title="Kenh Giai Tri" tvg-logo="https://1000logos.net/wp-content/uploads/2023/01/Animal-Planet-logo.png",ANIMAL PLANET
 http://217.20.112.199:8888/animalplanet/index.m3u8
@@ -17,11 +17,21 @@ http://217.20.112.199:8888/animalplanet/index.m3u8
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",ANIMAL PLANET
 http://31.43.191.125:8080/restream/restream/34589
 
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",ANIMAL PLANET
+#EXTVLCOPT:http-user-agent=VAVOO/2.6
+http://31.43.191.140:8008/sunshine/cdLp21ESTEoE5AyWP4rSfYKCp0fFjzSbO10quZq0dhfPY4aBcFa18gmd16y5ef_L8Me0Lq1FRX9AfthZB9ephOgAPc1kj5bCYPrdt_fkWujs5JYqleRgBBd4Afn4-82naWN1UHc8dwu47YRpGlFBhv9kBFv9Dz-iMHJabYo3d04l5Lr57lGTK1ExBSuB7_Kp97hWHGVWzjRxhs8lFjwDKjiQpANJHZRkpxg0re-acLWmdQj2V6EgYEpGoFsJI3Nx/hls/index.m3u8
+
 #EXTINF:-1 tvg-id="animalhd" group-title="Kenh Giai Tri" tvg-logo="https://i.imgur.com/TBgGuJy.png",ANIMAL PLANET
 http://khaitv.giize.com:8090/225.1.1.231:30120?pkt_size=1316&buffer_size=5000000
 
 #EXTINF:-1 tvg-id="animalhd" group-title="Kenh Giai Tri" tvg-logo="https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Animal%20Planet%20HD.png",ANIMAL PLANET
 https://HaNoiIPTV.short.gy/HaNoiIPTV-Animal_Planet
+
+#EXTINF:-1 tvg-id="animalplanet" group-title="Kenh Giai Tri" tvg-logo="https://vnepg.site/schedule/image.php?url=https%3A%2F%2Fvnepg.site%2Flogos%2F143.png&w=800",ANIMAL PLANET
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=ec6f072c7125377a9bc0ae61598095f4:1d5388e0781415ebcec9914f5ad75875
+https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/ap.smil/manifest.mpd
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",ANIMAL PLANET
 https://www.vavoo.to/play/1382048336/index.m3u8
@@ -61,10 +71,6 @@ https://www.vavoo.to/play/75666354/index.m3u8
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",ANIMAL PLANET
 https://www.vavoo.to/play/967928593/index.m3u8
-
-#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",ANIMAL PLANET
-#EXTVLCOPT:http-user-agent=VAVOO/2.6
-https://ysahwcw3awufuoc.fu8oefd4v2dvlmaarur6crfp.com/sunshine/elRoBM6Odr9ZKB7mVdZrXMNVeIim2VKRgf3Za4I2gs6y1N9sRvhgmh6aMhSxA_-VLc_KA1yPnQXgb3wY9C_zE4W2ev6jRESObXXx4WocpI9A6bdtW5O-MGQW3cHhHX9yw_VTTSy6OzU6kmLLF1fUQWnL4ahLN44isWmrl39d7SL_boLMATTNuvPRM4EN8gnmvIImU2zN8y0jllkKvP9DLiVi7DPxMeXj86h_UTgvv-VzfM7FeRQbsEZ5FRWnSDLw/hls/index.m3u8
 
 #EXTINF:-1 tvg-id="animalplanethd.in" group-title="Kenh Giai Tri" tvg-logo="http://logo.opplextv.com/logo/4Klogo.png",ANIMAL PLANET 4K
 https://xfireflix.fun/file/opplex/stream.m3u8?id=109975&e=.m3u8
@@ -341,13 +347,6 @@ https://flixnest.app/flix-streams/u/jocn7yf4z6fy/live/stream/dlstreams%3Achannel
 #KODIPROP:inputstream.adaptive.license_key=3c8e5a927d414b069f236a5c8e1d7049:a9b9198bf7b116b30492aea4dc471122
 https://qp-pldt-live-bpk-ucd-prod.akamaized.net/bpk-tv/cg_animal_planet_sd/default/index.mpd
 
-#EXTINF:-1 tvg-id="animalhd" group-title="Kenh Giai Tri" tvg-logo="https://r2.epg.io.vn/2026-09-17/140.png",Animal Planet
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=ec6f072c7125377a9bc0ae61598095f4:1d5388e0781415ebcec9914f5ad75875
-https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/ap.smil/manifest.mpd
-
 #EXTINF:-1 tvg-id="cg_animal_planet_sd" group-title="Kenh Giai Tri" tvg-logo="https://qp-pldt-image-resizer-cloud-prod.akamaized.net/image/E55A57B0-C9E1-11EC-9D64-0242AC120002/0-16x9.jpg?width=1980",Animal Planet
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=3c8e5a927d414b069f236a5c8e1d7049:a9b9198bf7b116b30492aea4dc471122
@@ -434,11 +433,11 @@ http://23.239.31.26:8989/animalplanet/index.m3u8
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",BOX HITS
 #EXTVLCOPT:http-user-agent=VAVOO/2.6
-http://109.205.187.150:8008/sunshine/Y-r1B6U-7zm5e4oDLxb90EEF1gLo5TPieF_O_TIpjIXHJZ3-v4IhxOZKGbs-cdN6n-Q5RezahisN3a1kXq3zTVS__r_YQTRH5oLIuDeiqpDmrCnwuzqKt9vKOGhCZjq7Hs1JKa0gONRytvG0e23HBMILc34ZGt5W7gJfsoTCpwmJhc1iAYZSECVnfU1QkJCLrdJtFryKztmgAyAfYx9yVTABu_RIYUd0CcQbtk4-hX2PcORuEuuWNDDIICdCAc7w/hls/index.m3u8
+http://109.205.187.150:8008/sunshine/lc7M742rYQI8e65rXSQZo2m8vc4WqOPaQ_3Gw1UoA0aGi4QFDOTqdpWnydcYBTv2j9_LQvccu5hp87Kb0c8SLXiEb5E3koRKtxCjG2Q1lobqjmvA846FMLESiztS_JIXSsyDe5vlU7vKWz7HLm1Cv4Ml6d5KqKLbatv2CUaXTsC9scmfXIHneQHknppjOscSCjTUDcm_T33xpPT72mjIMH4tE8ziRXrTvS9gJSgRNEDIC11fweRyoyjGHreCSJJO/hls/index.m3u8
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",BOX HITS
 #EXTVLCOPT:http-user-agent=VAVOO/2.6
-http://109.205.187.150:8008/sunshine/bhpuJ0an3KXSJ9N9R7d4IR8fx8IgSxN5xQktQN-DuvQld3gJy0srfRQfVkEuhvlmuQ5CNkmjN6O2qH9yXKkdB1disYissWbp52Lq2bt_o2eQm-xiQuddAbIsWG6tdJ9WxaK1cqz4tUIWej12uBGkMQ1FQM7VhlL1jVQzJw8Ftr_rGY6cG4_Oitu1tQJAXBxxXjZMK7Q4sa0NRgbYYUXFEyrMfI85PPb37DkOObc5CFxYLg9T_IYiQjycFd28sEER/hls/index.m3u8
+http://31.43.191.202:8008/sunshine/aU8t1XmGvCAGuN1bLuosoALCsMX6j1D-IBMV9RFTTIrF6ZYeFHycP3-jVcYMIjUVb-FzN5-DKCnADSsSCGBVx8wXycQpQHeqelj5yMR6G35x57lKBfuYxoW2wnpE9r5-cOZeKByYB_FnuPpTGtJRpVroDoyvP_0fH3V3Mv55HAvrEZhwZ3SVdr4TOu8tPjB5ukCRS-fghXFCrmLDIjLoMEWwlRzpmF7IU0Dp3-rD2m5EfB7SuiHupzHiayC7Vcsg/hls/index.m3u8
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",BOX HITS
 https://www.vavoo.to/play/3563312584/index.m3u8
@@ -453,6 +452,13 @@ https://www.vavoo.to/play/543324777/index.m3u8
 #KODIPROP:inputstream.adaptive.license_key=a7c942778e874d43be92b8d0a0cd11b4:6d54358306571658ffdb952c6560688b
 https://HaNoiIPTV.short.gy/HaNoiIPTV-BOX_Hits_HD
 
+#EXTINF:-1 tvg-id="boxhits" group-title="Kenh Giai Tri" tvg-logo="https://vnepg.site/logos/134.png",BOX HITS HD
+#EXTVLCOPT:http-user-agent=Dalvik/2.1.0
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=http://truyenhinhvn18h1.mywebcommunity.org/vtvprime.php?id=vtvprime
+https://livevlisctcdnw.seenow.vn/mean/BOXHIT/manifest.mpd
+
 #EXTINF:-1 tvg-id="boxhits" group-title="Kenh Giai Tri" tvg-logo="https://106b9c59d.vws.vegacdn.vn/rBN9EfEEFSyoELIQDjEu/408x230x1710924772/cmc_new/img.live_channel/0/0/0/0/268.jpg",Box Hits
 http://103.77.241.166/wseQUBR4GQ/3zxpjdnHrK/38.m3u8
 
@@ -465,13 +471,6 @@ http://csm-e.tm.yospace.com/csm/extlive/boxplus01,boxhits-desktop.m3u8?yo.up=htt
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=a7c942778e874d43be92b8d0a0cd11b4:6d54358306571658ffdb952c6560688b
 https://livevlisctcdnw.seenow.vn/livesnv2/BOXHIT/manifest.mpd
-
-#EXTINF:-1 tvg-id="boxhits" group-title="Kenh Giai Tri" tvg-logo="https://raw.githubusercontent.com/vuminhthanh12/Logo/refs/heads/main/boxhits.png",Box Hits
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=a7c942778e874d43be92b8d0a0cd11b4:6d54358306571658ffdb952c6560688b
-https://livevlisctcdnw.seenow.vn/mean/BOXHIT/manifest.mpd
 
 #EXTINF:-1 tvg-id="box-hits" group-title="Kenh Giai Tri" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/box-hits/KenhCoBan",Box Hits
 https://toiyeuvietnam.dpdns.org/CoBan/box-hits/TuyetDoiKhongKinhDoanh.m3u8
@@ -494,6 +493,12 @@ http://iptv12k.com:35461/live/ahlkz1175/111111/1881.ts
 
 #EXTINF:-1 tvg-id="cinemaworld" group-title="Kenh Giai Tri" tvg-logo="https://i.imgur.com/vFVxJx4.png",CINEMA WORLD
 http://khaitv.giize.com:8090/225.1.1.142:30120?pkt_size=1316&buffer_size=5000000
+
+#EXTINF:-1 tvg-id="cinemaworldhd" group-title="Kenh Giai Tri" tvg-logo="https://vnepg.site/schedule/image.php?url=https%3A%2F%2Fvnepg.site%2Flogos%2F164.png&w=800",CINEMA WORLD
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=ee7915564d7439d09bd3556ffccc87a4:b35e12a75a42a6f9184723a90ff42d9c
+https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/cinemaworld.smil/manifest.mpd
 
 #EXTINF:-1 tvg-id="http://iptvzin.asuscomm.com:9876/rtp/232.84.2.172:10840 và https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/cinemaworld.smil/manifest.mpd" group-title="Kenh Giai Tri" tvg-logo="https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Cinema%20World%20HD.png",CINEMA WORLD HD
 https://HaNoiIPTV.short.gy/HaNoiIPTV-Cinema_World_HD
@@ -527,6 +532,12 @@ https://bsex.serv00.net/Smart.php?id=cinemax_twn
 
 #EXTINF:-1 tvg-id="cinemaxhd" group-title="Kenh Giai Tri" tvg-logo="https://i.postimg.cc/VLWvtQyD/cinemax.png",CINEMAX
 https://iplogger.com/Cinemax
+
+#EXTINF:-1 tvg-id="cinemaxhd" group-title="Kenh Giai Tri" tvg-logo="https://vnepg.site/schedule/image.php?url=https%3A%2F%2Fvnepg.site%2Flogos%2F130.png&w=800",CINEMAX
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=acb4c23471063327adc732e283c0847f:e9868f5f473d0fd8699ede48d531c2b0
+https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/max.smil/manifest.mpd
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",CINEMAX
 https://www.vavoo.to/play/2776919121/index.m3u8
@@ -566,13 +577,6 @@ http://brpxon.online/live/no31jzd0dk/ghp9n97ltb/460.m3u8
 
 #EXTINF:-1 tvg-id="cinemaworldhd" group-title="Kenh Giai Tri" tvg-logo="https://img.lichphatsong.xyz/logo/cinemaworldhd.jpg",Cinema World
 http://103.77.241.152:1234/stream/cinemaworld/stream.m3u8
-
-#EXTINF:-1 tvg-id="cinemaworldhd" group-title="Kenh Giai Tri" tvg-logo="https://www.voilah.sg/wp-content/uploads/2020/04/cinema-world-2.png",Cinema World
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key={"keys":[{"kty":"oct","k":"s14Sp1pCpvkYRyOpD/QtnA","kid":"7nkVVk10OdCb01Vv/MyHpA"}],"type":"temporary"}
-https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/cinemaworld.smil/manifest.mpd
 
 #EXTINF:-1 tvg-id="cinema-world" group-title="Kenh Giai Tri" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/cinema-world/KenhCoBan.png",Cinema World
 #KODIPROP:inputstreamaddon=inputstream.adaptive
@@ -660,13 +664,6 @@ http://vorlcdn.online:80/live/882967099/373681589/113166.ts
 #EXTINF:-1 tvg-id="cinemax.br" group-title="Kenh Giai Tri",Cinemax HD
 http://vorlcdn.online:80/live/882967099/373681589/17623.ts
 
-#EXTINF:-1 tvg-id="cinemaxhd" group-title="Kenh Giai Tri" tvg-logo="https://raw.githubusercontent.com/vuminhthanh12/Logo/refs/heads/main/cinemax.png",Cinemax HD
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key={"keys":[{"kty":"oct","k":"6YaPX0c9D9hpnt5I1THCsA","kid":"rLTCNHEGMyetxzLig8CEfw"}],"type":"temporary"}
-https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/max.smil/manifest.mpd
-
 #EXTINF:-1 tvg-id="cinemax-eastern-feed" group-title="Kenh Giai Tri" tvg-logo="https://github.com/tv-logo/tv-logos/blob/main/countries/united-states/cinemax-us.png?raw=true",Cinemax HD
 https://v17.thetvapp.to/hls/CinemaxEast/tracks-v1a1/mono.m3u8?token=l-Q2CCOK60hlges3zFbTEw&expires=1780738082&user_id=MThOYUNRcG91R2RZWWlhWU9QOTRQZ1FianBLdVBzcjRQd3JRbVB1bg==
 
@@ -688,17 +685,14 @@ https://v4.thetvapp.to/hls/fallback/tracks-v1/mono.m3u8?token=AuqjjxmIieUJDydSs3
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",Cinemax VPN
 http://125.227.210.55:8151/VideoInput/play.ts
 
-#EXTINF:-1 tvg-id="discoverychannel.tr" group-title="Kenh Giai Tri" tvg-logo="https://www.logolarimiz.com/europa/turkey/discovery.png",DISCOVERY
-http://solution01.com:8080/27TakDayi/AnhF84xD7C/152331?output=ts
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="https://uscloudpanel.com/logo/galeri_MTY0M_419.png",DISCOVERY
+http://maintv.click:80/live/0254211244/5300933540/105943.ts
 
-#EXTINF:-1 tvg-id="discoverychannel.tr" group-title="Kenh Giai Tri" tvg-logo="https://www.logolarimiz.com/europa/turkey/discovery.png",DISCOVERY
-http://solution01.com:8080/27TakDayi/AnhF84xD7C/676708?output=ts
-
-#EXTINF:-1 tvg-id="discoverychannel.tr" group-title="Kenh Giai Tri" tvg-logo="https://www.logolarimiz.com/europa/turkey/discovery.png",DISCOVERY
-http://solution01.com:8080/27TakDayi/AnhF84xD7C/676709?output=ts
-
-#EXTINF:-1 tvg-id="discoverychannel.tr" group-title="Kenh Giai Tri" tvg-logo="https://www.logolarimiz.com/europa/turkey/discovery.png",DISCOVERY
-http://solution01.com:8080/27TakDayi/AnhF84xD7C/94154?output=ts
+#EXTINF:-1 tvg-id="discoveryhd" group-title="Kenh Giai Tri" tvg-logo="https://vnepg.site/schedule/image.php?url=https%3A%2F%2Fvnepg.site%2Flogos%2F144.png&w=800",DISCOVERY
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=eb4160ea553a321d899553e4e796fec2:bea5a07157e0c4d17b11ab399517f952
+https://s7770.cdn.mytvnet.vn/pkg20/live_dzones/dsc.smil/manifest.mpd
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",DISCOVERY
 https://www.vavoo.to/play/2556336719/index.m3u8
@@ -724,6 +718,12 @@ http://khaitv.giize.com:8090/225.1.2.223:30120?pkt_size=1316&buffer_size=5000000
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 15; 23129RA5FL Build/AQ3A.240829.003; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/134.0.6998.39 Mobile Safari/537.36
 http://linearjitp-playback.astro.com.my/dash-wv/linear/501/default_ott.mpd
 
+#EXTINF:-1 tvg-id="discoveryasiahd" group-title="Kenh Giai Tri" tvg-logo="https://vnepg.site/schedule/image.php?url=https%3A%2F%2Fvnepg.site%2Flogos%2F145.png&w=800",DISCOVERY ASIA
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=934907b134be3963a6263a453846924c:788e2835fb98568aed2f47bbdc091515
+https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/dscasia.smil/manifest.mpd
+
 #EXTINF:-1 tvg-id="http://iptvquan.duckdns.org:9876/udp/225.1.3.45:30120 và https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/dscasia.smil/manifest.mpd" group-title="Kenh Giai Tri" tvg-logo="https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Discovery%20Asia%20HD.png",DISCOVERY ASIA HD
 https://HaNoiIPTV.short.gy/HaNoiIPTV-Discovery_Asia_HD
 
@@ -738,10 +738,13 @@ http://113.22.22.188:1234/udp/225.1.4.24:30120
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="https://logo.huhu.to/logo?c=4155381642.png",DISCOVERY CHANNEL
 #EXTVLCOPT:http-user-agent=VAVOO/2.6
-http://185.244.37.56:8008/sunshine/nrHAIjuToW3KpV8mAJtA4cLOkyU2fjle-Tk_E7iMC9LZtdaw7uVrLMXKwU9NWxdmsEf1V588NiTcjpacjPPxZA9PHyzA1kKjJdR39yEggfC12JTZ1EhzureEZ8XbAlVmahm3Lnuh2UkUhxy-GtVkoYwlp92P6nABpif7kK10KMRJeRmfvEqRA0W5tS68BvfXKeaCf3z2sigQ2Hsl33ornkny-CKgNW-NWV9cF7fZRTdjzRwnQgpAP80Kp1wRFJi1/hls/index.m3u8
+http://185.244.37.56:8008/sunshine/RwS0I3WYp7R8fmtLu_h25AbuaKXd-BoOuApX2qdTeLpbGQSBdAKmtPRQhdgCFWZhQtwvwRIWc2lKwLEon8VPib5v-JZWyLNQfojQ9JNKPUZ0IhywMgeS3xZJK_9gBcnovJqyJ0HmWwmB5FAfq6o8vtwlCWpCo86FXp2815zaxpDQ94Y6MgILRR4Djjvp7O7JFpFojpH797Da8ayI3dBchizuqKWNDdvDOs_gymjOBHTTccl2ReoC_DPsWqn--B5v/hls/index.m3u8
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",DISCOVERY CHANNEL
 http://190502.tomtv.eu:80/GokmenS947/5rr53m3b8c/264
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="https://docdog.top/logo/countries/turkey/discoverychannel.png",DISCOVERY CHANNEL
+http://31.43.191.125:8080/restream/restream/141861
 
 #EXTINF:-1 tvg-id="discoverychannel.tr" group-title="Kenh Giai Tri" tvg-logo="http://www.diaicon.xyz/wp-content/uploads/2020/08/DISCOVERY-CHANNEL-HD.png",DISCOVERY CHANNEL
 http://deat1.com:8080/Celalustun/sEUTbRUtkwJH/260?output=ts
@@ -752,11 +755,14 @@ http://deat1.com:8080/Celalustun/sEUTbRUtkwJH/28392?output=ts
 #EXTINF:-1 tvg-id="discoveryhd" group-title="Kenh Giai Tri" tvg-logo="https://i.imgur.com/2JR5vSZ.png",DISCOVERY CHANNEL
 http://khaitv.giize.com:8090/225.1.1.238:30120?pkt_size=1316&buffer_size=5000000
 
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="https://uscloudpanel.com/logo/galeri_MTY0M_424.png",DISCOVERY CHANNEL
+http://maintv.click:80/live/0254211244/5300933540/97654.ts
+
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://picon.tivi-ott.net:25461/picon/TURKEY/discoverychannel.png",DISCOVERY CHANNEL
 http://me.mdmfista.com:80/play/live.php?mac=00:1A:79:F5:CE:D7&stream=197427&extension=ts&play_token=rXjLa9bDy7
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://213.220.62.2/tv.png/discovery.png",DISCOVERY CHANNEL
-http://ruzgarplayer.site:8080/sz3GztAh7Gd9/QGdvNqpt4hNv/135536?output=ts
+http://ruzgarplayer.site:8080/gKnBq5VquWjq/63vsuF92PJ3B/135536?output=ts
 
 #EXTINF:-1 tvg-id="discoverychannel" group-title="Kenh Giai Tri" tvg-logo="https://img.dsmartgo.com.tr/content/r/9C/11894/Thumbnail.png",DISCOVERY CHANNEL
 https://proud-river-e20b.pantonum1.workers.dev/discovery.m3u8
@@ -854,6 +860,12 @@ http://113.22.22.188:1234/udp/225.1.4.39:30120
 #EXTINF:-1 tvg-id="dreamworks" group-title="Kenh Giai Tri" tvg-logo="https://i.imgur.com/N69Cori.png",DREAMWORKS
 http://khaitv.giize.com:8090/225.1.1.136:30120?pkt_size=1316&buffer_size=5000000
 
+#EXTINF:-1 tvg-id="dreamworks" group-title="Kenh Giai Tri" tvg-logo="https://vnepg.site/schedule/image.php?url=https%3A%2F%2Fvnepg.site%2Flogos%2F141.png&w=800",DREAMWORKS
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=67dae20527c63dadaaae609aa91577cb:59328f621d56767bc5ff9404a8940683
+https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/dreamwork.smil/manifest.mpd
+
 #EXTINF:-1 tvg-id="dreamworks" group-title="Kenh Giai Tri" tvg-logo="https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Dreamworks.png",DREAMWORKS HD
 https://HaNoiIPTV.short.gy/HaNoiIPTV-Dreamworks_HD
 
@@ -871,13 +883,6 @@ http://212.102.38.45/live/test_discovery_hd_hevc/playlist.m3u8
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",Discovery
 http://45.159.74.22/DiscoveryChannel/mono.m3u8
-
-#EXTINF:-1 tvg-id="discoveryhd" group-title="Kenh Giai Tri" tvg-logo="https://s72140.cdn.mytvnet.vn/vimages/c7/7f/fc/c6/69/9b/c7fc6-pdiscoveryhd-channel-unkn.png",Discovery
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key={"keys":[{"kty":"oct","k":"vqWgcVfgxNF7Eas5lRf5Ug","kid":"60Fg6lU6Mh2JlVPk55b+wg"}],"type":"temporary"}
-https://s7770.cdn.mytvnet.vn/pkg20/live_dzones/dsc.smil/manifest.mpd
 
 #EXTINF:-1 tvg-id="discoveryasiahd" group-title="Kenh Giai Tri" tvg-logo="https://s12.edge.cdn.sctvonline.vn/cdn-cgi/edge/v2/imaginary.endpoint.cdn.sctvonline.vn/nginx.s12.edge.cdn.sctvonline.vn/tenants/none_tenant/photos/12_cb8fc96b.jpg",Discovery Asia
 http://103.77.241.152:1234/stream/discoveryasia/stream.m3u8
@@ -908,13 +913,6 @@ https://linearjitp-playback.astro.com.my/dash-wv/linear/501/default_ott.mpd
 #KODIPROP:inputstream.adaptive.license_key=3ff02fcd80c2e3230c52ae70fe903410:c3a58ec867cc25829e1fbe8938442553
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 15; 23129RA5FL Build/AQ3A.240829.003; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/134.0.6998.39 Mobile Safari/537.36
 https://linearjitp-playback.astro.com.my/dash-wv/linear/501/default_primary.mpd
-
-#EXTINF:-1 tvg-id="discoveryasiahd" group-title="Kenh Giai Tri" tvg-logo="https://astromedia.com.my/wp-content/uploads/2024/01/Discovery-Asia.png",Discovery Asia
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=934907b134be3963a6263a453846924c:788e2835fb98568aed2f47bbdc091515
-https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/dscasia.smil/manifest.mpd
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="https://i.imgur.com/STCTI1F.png",Discovery Asia HD 4Mbps
 http://10.0.0.1:9999/udp/225.1.4.25:30120
@@ -1073,7 +1071,7 @@ http://46.149.222.219:18002/discoverychannel
 #EXTINF:-1 tvg-id="DiscoveryChannel.ro@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png",Discovery Channel Romania 576i ron1 Romanian Entertainment
 https://rundle.tv/proxy5.php?src=https://saruman1.tharen001.cfd/disco/usergenrxljmx9su.m3u8
 
-#EXTINF:-1 tvg-id="DiscoveryChannel.ru@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png",Discovery Channel Russia 1080p  1080P
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",Discovery Channel Russia
 http://stream.mcquack.net/177/index.m3u8
 
 #EXTINF:-1 tvg-id="discoverchannel.br" group-title="Kenh Giai Tri",Discovery Channel SD
@@ -1127,13 +1125,6 @@ https://qp-pldt-live-bpk-ucd-prod.akamaized.net/bpk-tv/cg_dreamworks_hd1/default
 #KODIPROP:inputstream.adaptive.license_key=1f7c9a425d864e30b2198a3c6f7d5041:b392ee3cd42686a8cff3070eef614745
 https://ucdn.mediaquest.com.ph/bpk-tv/cg_dreamworks_hd1/default/index.mpd
 
-#EXTINF:-1 tvg-id="dreamworks" group-title="Kenh Giai Tri" tvg-logo="https://s7266.cdn.mytvnet.vn/vimages/de/eb/ba/a7/7e/ee/deba7-pdreamworkshd-channel-unkn.png",Dreamworks
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key={"keys":[{"kty":"oct","k":"WTKPYh1WdnvF/5QEqJQGgw","kid":"Z9riBSfGPa2qrmCaqRV3yw"}],"type":"temporary"}
-https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/dreamwork.smil/manifest.mpd
-
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="https://i.imgur.com/N69Cori.png",Dreamworks HD 4Mbps
 http://10.0.0.1:9999/udp/225.1.4.39:30120
 
@@ -1160,6 +1151,12 @@ http://113.22.22.188:1234/udp/225.1.4.20:30120
 
 #EXTINF:-1 tvg-id="fashionhd" group-title="Kenh Giai Tri" tvg-logo="https://i.imgur.com/ALDt1JX.png",FASHION TV
 http://khaitv.giize.com:8090/225.1.2.227:30120?pkt_size=1316&buffer_size=5000000
+
+#EXTINF:-1 tvg-id="fashionhd" group-title="Kenh Giai Tri" tvg-logo="https://vnepg.site/schedule/image.php?url=https%3A%2F%2Fvnepg.site%2Flogos%2F165.png&w=800",FASHION TV
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=c1d9f25701023508bfa6737e3a8c7001:30c3613e9b06e0f7cc201014f31bf5d8
+https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/ftv.smil/manifest.mpd
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",FASHION TV
 https://www.vavoo.to/play/1792604689/index.m3u8
@@ -1242,14 +1239,6 @@ https://fashiontv-fashiontv-loriginal-fr.samsung.wurl.com/manifest/playlist.m3u8
 
 #EXTINF:-1 tvg-id="dlstreams:channel:744" group-title="Kenh Giai Tri",Fashion TV
 https://flixnest.app/flix-streams/u/jocn7yf4z6fy/live/stream/dlstreams%3Achannel%3A744.m3u8
-
-#EXTINF:-1 tvg-id="fashionhd" group-title="Kenh Giai Tri" tvg-logo="https://m.media-amazon.com/images/I/91B05VQC2kL.png",Fashion TV
-#EXTVLCOPT:http-user-agent=VThanhTivi
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=c1d9f25701023508bfa6737e3a8c7001:30c3613e9b06e0f7cc201014f31bf5d8
-https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/ftv.smil/manifest.mpd
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",Fashion TV 1080p  1080P
 https://amg01546-ftv-fashiontv-xiaomi-i9oiw.amagi.tv/playlist/amg01546-ftv-fashiontv-xiaomi/cb553d1c7f6c648a9cd43e63d6ef42a1df246ffc087a8d6933fb4b926bc10f41e2e5af97b20cac7822fb0fd87f0b66413925924d8b2245d8d964a85a243e517e9b99ac7bc0894e50e98d1f5d7fe0214143ea0b15d7230624daba57098068ed345442ed0f230f33d5bb44fe7001cd86028b7a7f8bf9df03404765676ba61ccf9224c3edd42714983dff932372a75e26c7199604e6368ff19702cf69b66cc1168caa34b8f2aeb446b71b4126c24d9bea0f7fe99678b3833797c9936876a87e235f116f01c2f9a363339c4e4f50f9b09ef135bf5bf9802b856f20a840b67bc466c43af14993f347a4a8b5cb0d1677f49f1b7331fab4f1c4ab7c73b16ff0a7a9fa767f92f9660b2da05ad12c2f3787ee8b43f6a53ba2f675cbe5134c52a9bc4c988fbd90e0b69930e70cc4d3f18a33475a23211a9651ad8868c96990389fc71d25535a57effd71c195d24a3f7245e5d1068c0b7a59ba476818d45d9943b3e94b79be6c7b8eb0c18add5701/188/1920x1080_4716800/index.m3u8
@@ -1421,11 +1410,10 @@ https://linearjitp-playback.astro.com.my/dash-wv/linear/2304/default_primary.mpd
 #KODIPROP:inputstream.adaptive.license_key=df18f6a05bab28d89e5dc01d88f4deb8:baceb525467c0db22ba83090616c1ad0
 https://nog-live1-ott.izzigo.tv/5/out/u/dash/HBOHD/default.mpd
 
-#EXTINF:-1 tvg-id="hbohd" group-title="Kenh Giai Tri" tvg-logo="https://i.pinimg.com/originals/8b/02/00/8b020050690f955ccb306cdf51324aea.png",HBO
-#EXTVLCOPT:http-user-agent=Dalvik/2.1.0
+#EXTINF:-1 tvg-id="hbohd" group-title="Kenh Giai Tri" tvg-logo="https://vnepg.site/schedule/image.php?url=https%3A%2F%2Fvnepg.site%2Flogos%2F129.png&w=800",HBO
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key={"keys":[{"kty":"oct","k":"PeDzjc8BSCff1b7Dh0PGog","kid":"Cd3+PWOGPK+ut50FRrCYqw"}],"type":"temporary"}
+#KODIPROP:inputstream.adaptive.license_key=http://truyenhinhvn18h1.mywebcommunity.org/clearkey.php?id=hbo
 https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/hbo.smil/manifest.mpd
 
 #EXTINF:-1 tvg-id="hbo" group-title="Kenh Giai Tri" tvg-logo="https://i.imgur.com/7nIUtCU.png",HBO
@@ -1813,24 +1801,18 @@ http://125.227.210.55:8153/VideoInput/play.ts
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",NATIONAL GEOGRAPHIC
 http://190502.tomtv.eu:80/GokmenS947/5rr53m3b8c/286
 
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="https://uscloudpanel.com/logo/galeri_MTY0M_421.png",NATIONAL GEOGRAPHIC
+http://maintv.click:80/live/0254211244/5300933540/105946.ts
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="https://uscloudpanel.com/logo/galeri_MTY0M_426.png",NATIONAL GEOGRAPHIC
+http://maintv.click:80/live/0254211244/5300933540/97653.ts
+
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://213.220.62.2/tv.png/natonal.geograph%c4%b1c.png",NATIONAL GEOGRAPHIC
-http://ruzgarplayer.site:8080/sz3GztAh7Gd9/QGdvNqpt4hNv/65469?output=ts
-
-#EXTINF:-1 tvg-id="natgeo.tr" group-title="Kenh Giai Tri" tvg-logo="https://www.logolarimiz.com/europa/turkey/natgeo.png",NATIONAL GEOGRAPHIC
-http://solution01.com:8080/27TakDayi/AnhF84xD7C/318966?output=ts
-
-#EXTINF:-1 tvg-id="natgeo.tr" group-title="Kenh Giai Tri" tvg-logo="https://www.logolarimiz.com/europa/turkey/natgeo.png",NATIONAL GEOGRAPHIC
-http://solution01.com:8080/27TakDayi/AnhF84xD7C/676710?output=ts
-
-#EXTINF:-1 tvg-id="natgeo.tr" group-title="Kenh Giai Tri" tvg-logo="https://www.logolarimiz.com/europa/turkey/natgeo.png",NATIONAL GEOGRAPHIC
-http://solution01.com:8080/27TakDayi/AnhF84xD7C/676711?output=ts
-
-#EXTINF:-1 tvg-id="natgeo.tr" group-title="Kenh Giai Tri" tvg-logo="https://www.logolarimiz.com/europa/turkey/natgeo.png",NATIONAL GEOGRAPHIC
-http://solution01.com:8080/27TakDayi/AnhF84xD7C/94152?output=ts
+http://ruzgarplayer.site:8080/gKnBq5VquWjq/63vsuF92PJ3B/65469?output=ts
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",NATIONAL GEOGRAPHIC
 #EXTVLCOPT:http-user-agent=VAVOO/2.6
-https://dh1d0x4vhplnwwy.fu8oefd4v2dvlmaarur6crfp.com/sunshine/8Lz8YXSYdrmkeUIJESYeY_Rv082JVc-kdfP-HaZpwbWOsaF-5C67WgW5kDpU-t3wxbb30Dr1r0EEICl5UV4VwcVYUcEFabds64qzJpid4H1Cnc1O4A1Q9hwX2svu5MDcBhBBE6umYmreZUsApkzVG_A_WxBc-yDroFLvF6e6uqpbRlEPG1FuZZLjXBztwBq0CCxjA68-52Ks2WSGgQonqnQ2mHwHqhgZpoDJFt_F9O_HItXj1QXzGcG0LA7IdZyo/hls/index.m3u8
+https://dh1d0x4vhplnwwy.fu8oefd4v2dvlmaarur6crfp.com/sunshine/lfDw1yJIsz3zxYSDT4lEpIQjPsigFNR1tyy9u7LoPCIve-_nvSS2TVhpys-AlLo7RktlMQT9a_UNqzTJEvjp5VX-HtlKGWXRZ5hxsmyuAuc5BugS7mzt6ufVC9bbrhuWgerPqTsBwYx2JiPZ4lgw_NYGn-l_ux3jny0HTAp4RVDtSbC-8T5mttVxsac9aYgkY0UTCDLlyrQAEPDAhDlH51YQKgNc1qvKJU5LPJoivv9vqFUZ7etTggplEJjmuDan/hls/index.m3u8
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",NATIONAL GEOGRAPHIC
 https://www.vavoo.to/play/312370955/index.m3u8
@@ -1931,6 +1913,9 @@ http://92.114.85.87:8006/play/a00a/index.m3u8
 #EXTINF:-1 tvg-id="NationalGeographic.ro@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",National Geographic Romania 576i eng8 English Documentary
 https://rundle.tv/proxy5.php?src=https://onyx1.mofta001.cfd/ngeo/usergenrnd84oeigt.m3u8
 
+#EXTINF:-1 tvg-id="NationalGeographic.ro@HD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",National Geographic Romania HD 1080i eng8 English Documentary
+http://92.83.151.161:8808/play/a042/index.m3u8
+
 #EXTINF:-1 tvg-id="NationalGeographic.ru@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",National Geographic Russia 1080p rus2 Russian Documentary  1080P
 http://dtv.vol.net.ua/National_Geographic-HD/index.m3u8
 
@@ -1939,6 +1924,12 @@ https://v12.thetvapp.to/hls/NationalGeographicEast/tracks-v1a1/mono.m3u8?token=d
 
 #EXTINF:-1 tvg-id="NationalGeographic.us@East" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",National Geographic United States 720p eng8 English Documentary  720P
 http://212.5.144.156:8080/natgeo/index.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",OUTDOOR
+http://31.43.191.125:8080/restream/restream/141145
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQp2aeCySSjw-zzyAet9X3ANP9TbtTe7Pp2dw&s",OUTDOOR
+http://maintv.click:80/live/0254211244/5300933540/105948.ts
 
 #EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",OUTDOOR
 https://www.vavoo.to/play/173629287/index.m3u8
