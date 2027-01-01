@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "legacy_enabled": true,
+  "legacy_file": "M3U_list.txt",
+  "min_success_ratio": 0.2,
+  "max_added_channels": 200,
+  "sources": [
+    {
+      "id": "iptv-org-vn",
+      "url": "https://iptv-org.github.io/iptv/countries/vn.m3u",
+      "enabled": true,
+      "priority": 20,
+      "allow_new": true,
+      "provenance": "Community-maintained Vietnam channel catalog; not a broadcaster guarantee.",
+      "license": "Repository metadata: Unlicense. Channel availability and viewing rights are separate."
+    },
+    {
+      "id": "iptv-org-vie",
+      "url": "https://iptv-org.github.io/iptv/languages/vie.m3u",
+      "enabled": true,
+      "priority": 30,
+      "allow_new": true,
+      "provenance": "Community-maintained Vietnamese-language catalog; overlaps Vietnam feed.",
+      "license": "Repository metadata: Unlicense. Channel availability and viewing rights are separate."
+    },
+    {
+      "id": "iptv-org-news",
+      "url": "https://iptv-org.github.io/iptv/categories/news.m3u",
+      "enabled": false,
+      "priority": 50,
+      "allow_new": false,
+      "provenance": "Optional international news catalog; contains intermediary hosts as well as broadcasters.",
+      "license": "Repository metadata: Unlicense. Channel availability and viewing rights are separate."
+    },
+    {
+      "id": "free-tv",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
+      "enabled": false,
+      "priority": 60,
+      "allow_new": false,
+      "provenance": "Optional community catalog; .m3u8 here is a channel list, not an HLS media manifest. No Vietnam group found during research.",
+      "license": "No repository LICENSE/COPYING established during source review; disabled by default."
+    }
+  ]
+}

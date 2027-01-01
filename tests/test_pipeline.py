@@ -1,0 +1,266 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from iptv_updater.network import CatalogError, HealthResult
+from iptv_updater.pipeline import run_update
+from iptv_updater.playlist import parse_playlist
+
+
+def catalog(*entries):
+    return '#EXTM3U\n' + ''.join(
+        f'#EXTINF:-1 tvg-id="{identity}" group-title="Tin tức",{name}\n{url}\n'
+        for identity, name, url in entries
+    )
+
+
+class FixtureClient:
+    def __init__(self, catalogs, health=None):
+        self.catalogs = catalogs
+        self.health = health or {}
+        self.probed = []
+
+    def fetch_catalog(self, url):
+        value = self.catalogs[url]
+        if isinstance(value, Exception):
+            raise value
+        return value
+
+    def head(self, url, headers=None):
+        self.probed.append((url, headers))
+        return self.health.get(url, HealthResult('unknown', 'timeout', None))
+
+
+class PipelineTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.old = 'https://channel.invalid/old?token=PRIVATE'
+        self.new = 'https://channel.invalid/new?token=SECRET'
+        self.source = 'https://catalog.invalid/list'
+        self.base = catalog(('news.vn', 'Tin tức 1', self.old))
+        for name in ('IPTV_Master.m3u', 'Vietnam_HBO_Final.m3u'):
+            (self.root / name).write_text(self.base, encoding='utf-8')
+        self.settings = {
+            'version': 1, 'legacy_enabled': False,
+            'min_success_ratio': 0.5, 'max_added_channels': 10,
+            'sources': [{'id': 'test', 'url': self.source, 'enabled': True,
+                         'priority': 10, 'allow_new': True}],
+        }
+
+    def run_pipeline(self, text=None, health=None, **kwargs):
+        (self.root / 'sources.json').write_text(json.dumps(self.settings), encoding='utf-8')
+        client = FixtureClient({self.source: text if text is not None else self.base}, health)
+        report = run_update(self.root, self.root / 'sources.json',
+                            self.root / 'report', client=client, **kwargs)
+        return report, client
+
+    def output(self, filename='IPTV_Master.m3u'):
+        return (self.root / filename).read_text(encoding='utf-8')
+
+    def test_all_sources_failing_keeps_both_published_files(self):
+        report, _ = self.run_pipeline(CatalogError('network'))
+        self.assertEqual(report['status'], 'blocked')
+        self.assertEqual(self.output(), self.base)
+        self.assertEqual(self.output('Vietnam_HBO_Final.m3u'), self.base)
+
+    def test_partial_source_failure_below_threshold_cannot_publish(self):
+        self.settings['sources'].append({'id': 'bad', 'url': 'https://catalog.invalid/bad'})
+        self.settings['min_success_ratio'] = 0.75
+        (self.root / 'sources.json').write_text(json.dumps(self.settings), encoding='utf-8')
+        client = FixtureClient({self.source: self.base, 'https://catalog.invalid/bad': CatalogError('timeout')})
+        report = run_update(self.root, self.root / 'sources.json', self.root / 'report', client=client)
+        self.assertEqual(report['status'], 'blocked')
+        self.assertEqual(self.output(), self.base)
+
+    def test_only_definitely_missing_stream_is_replaced_and_metadata_stays(self):
+        report, _ = self.run_pipeline(catalog(('news.vn', 'Tin tức 1', self.new)), {
+            self.old: HealthResult('unreachable', 'not_found', 404),
+            self.new: HealthResult('reachable', 'http_success', 200),
+        })
+        self.assertEqual(report['status'], 'updated')
+        output = self.output()
+        self.assertIn(self.new, output)
+        self.assertNotIn(self.old, output)
+        self.assertIn('Tin tức 1', output)
+        self.assertEqual(len(parse_playlist(output).entries), 1)
+
+    def test_403_405_and_network_unknown_never_discard_existing_stream(self):
+        for reason, status in [('forbidden', 403), ('method_not_allowed', 405), ('timeout', None)]:
+            with self.subTest(reason=reason):
+                report, _ = self.run_pipeline(catalog(('news.vn', 'Tin tức 1', self.new)), {
+                    self.old: HealthResult('unknown', reason, status),
+                    self.new: HealthResult('reachable', 'http_success', 200),
+                })
+                self.assertEqual(report['status'], 'unchanged')
+                self.assertEqual(self.output(), self.base)
+
+    def test_same_id_with_different_channel_number_cannot_replace(self):
+        report, _ = self.run_pipeline(catalog(('news.vn', 'Tin tức 2', self.new)), {
+            self.old: HealthResult('unreachable', 'not_found', 404),
+            self.new: HealthResult('reachable', 'http_success', 200),
+        })
+        self.assertIn(self.old, self.output())
+        self.assertEqual(report['outputs']['IPTV_Master.m3u']['replaced'], 0)
+
+    def test_new_channels_go_to_supplement_without_changing_master_lineup(self):
+        text = catalog(('news.vn', 'Tin tức 1', self.old), ('local.vn', 'Địa phương', self.new))
+        report, _ = self.run_pipeline(text, {self.new: HealthResult('reachable', 'http_success', 200)})
+        self.assertEqual(self.output(), self.base)
+        supplement = parse_playlist(self.output('Vietnam_HBO_Final.m3u'))
+        self.assertEqual([e.name for e in supplement.entries], ['Tin tức 1', 'Địa phương'])
+        self.assertEqual(report['outputs']['Vietnam_HBO_Final.m3u']['added'], 1)
+
+    def test_unknown_new_stream_is_not_published_as_healthy(self):
+        report, _ = self.run_pipeline(catalog(('local.vn', 'Địa phương', self.new)))
+        self.assertEqual(report['status'], 'unchanged')
+        self.assertEqual(self.output('Vietnam_HBO_Final.m3u'), self.base)
+
+    def test_legacy_replacement_only_source_cannot_add_unrelated_channels(self):
+        self.settings['sources'][0]['allow_new'] = False
+        report, _ = self.run_pipeline(catalog(('foreign', 'Unrelated', self.new)), {
+            self.new: HealthResult('reachable', 'http_success', 200)})
+        self.assertEqual(report['status'], 'unchanged')
+        self.assertEqual(self.output('Vietnam_HBO_Final.m3u'), self.base)
+
+    def test_probe_budget_exhaustion_preserves_baseline(self):
+        report, client = self.run_pipeline(catalog(('news.vn', 'Tin tức 1', self.new)), {
+            self.old: HealthResult('unreachable', 'not_found', 404),
+            self.new: HealthResult('reachable', 'http_success', 200),
+        }, probe_limit=1)
+        self.assertEqual(len(client.probed), 1)
+        self.assertEqual(report['status'], 'unchanged')
+        self.assertIn(self.old, self.output())
+
+    def test_protected_entries_are_retained_opaque_and_never_probed(self):
+        opaque = '#EXTM3U\n#EXTINF:-1 tvg-id="opaque",Opaque\n#EXTDRM:PRIVATE_PAYLOAD\nhttps://channel.invalid/opaque\n'
+        (self.root / 'IPTV_Master.m3u').write_text(opaque, encoding='utf-8')
+        report, client = self.run_pipeline()
+        self.assertEqual(self.output(), opaque)
+        self.assertFalse(any(url.endswith('/opaque') for url, _ in client.probed))
+        self.assertEqual(report['outputs']['IPTV_Master.m3u']['protected_retained'], 1)
+
+    def test_dry_run_never_writes_even_when_replacement_available(self):
+        report, _ = self.run_pipeline(catalog(('news.vn', 'Tin tức 1', self.new)), {
+            self.old: HealthResult('unreachable', 'not_found', 404),
+            self.new: HealthResult('reachable', 'http_success', 200),
+        }, dry_run=True)
+        self.assertEqual(report['status'], 'dry_run')
+        self.assertEqual(self.output(), self.base)
+        self.assertEqual(report['outputs']['IPTV_Master.m3u']['replaced'], 1)
+
+    def test_reports_contain_counts_but_no_urls_tokens_or_names(self):
+        self.run_pipeline(catalog(('news.vn', 'Tin tức 1', self.new)), {
+            self.old: HealthResult('unreachable', 'not_found', 404),
+            self.new: HealthResult('reachable', 'http_success', 200),
+        })
+        report_text = ''.join(p.read_text(encoding='utf-8') for p in (self.root / 'report').iterdir())
+        for private in ['PRIVATE', 'SECRET', 'channel.invalid', 'catalog.invalid', 'Tin tức 1']:
+            self.assertNotIn(private, report_text)
+        self.assertIn('replaced', report_text)
+
+    def test_metadata_only_mode_requires_dry_run(self):
+        report, client = self.run_pipeline(check='none')
+        self.assertEqual(report['status'], 'blocked')
+        self.assertEqual(client.probed, [])
+
+    def test_second_file_write_failure_restores_first_file(self):
+        import os
+        real_replace = os.replace
+        calls = []
+
+        def fail_second(src, dst):
+            calls.append(dst)
+            if len(calls) == 2:
+                raise OSError('synthetic disk failure')
+            return real_replace(src, dst)
+
+        with patch('iptv_updater.pipeline.os.replace', side_effect=fail_second):
+            report, _ = self.run_pipeline(catalog(('news.vn', 'Tin tức 1', self.new)), {
+                self.old: HealthResult('unreachable', 'not_found', 404),
+                self.new: HealthResult('reachable', 'http_success', 200),
+            })
+        self.assertEqual(report['status'], 'blocked')
+        self.assertEqual(self.output(), self.base)
+        self.assertEqual(self.output('Vietnam_HBO_Final.m3u'), self.base)
+
+    def test_corrupt_baseline_blocks_both_outputs(self):
+        (self.root / 'IPTV_Master.m3u').write_text('<html>error</html>', encoding='utf-8')
+        report, _ = self.run_pipeline()
+        self.assertEqual(report['status'], 'blocked')
+        self.assertEqual(self.output('Vietnam_HBO_Final.m3u'), self.base)
+
+    def test_addition_limit_blocks_an_unexpected_catalog_expansion(self):
+        self.settings['max_added_channels'] = 0
+        report, _ = self.run_pipeline(catalog(('new', 'New channel', self.new)), {
+            self.new: HealthResult('reachable', 'http_success', 200)})
+        self.assertEqual(report['status'], 'blocked')
+        self.assertEqual(self.output('Vietnam_HBO_Final.m3u'), self.base)
+
+    def test_daily_probe_rotation_eventually_reaches_tail_of_new_catalog(self):
+        rows = [(f'new-{i}', f'New channel {i}', f'https://channel.invalid/new-{i}')
+                for i in range(7)]
+        health = {rows[-1][2]: HealthResult('reachable', 'http_success', 200)}
+        for day in range(3):
+            with patch('iptv_updater.pipeline.time.time', return_value=day * 86400):
+                report, client = self.run_pipeline(catalog(*rows), health, probe_limit=4)
+            self.assertLessEqual(len(client.probed), 4)
+        self.assertIn(rows[-1][2], self.output('Vietnam_HBO_Final.m3u'))
+        self.assertEqual(report['outputs']['Vietnam_HBO_Final.m3u']['added'], 1)
+
+    def test_unmodeled_http_headers_cannot_borrow_a_false_404_from_same_url(self):
+        opaque = self.base.replace(self.old, '#EXTHTTP:{"X-Access":"PRIVATE"}\n' + self.old)
+        (self.root / 'IPTV_Master.m3u').write_text(opaque, encoding='utf-8')
+        report, _ = self.run_pipeline(catalog(('news.vn', 'Tin tức 1', self.new)), {
+            self.old: HealthResult('unreachable', 'not_found', 404),
+            self.new: HealthResult('reachable', 'http_success', 200),
+        })
+        self.assertEqual(self.output(), opaque)
+        self.assertEqual(report['outputs']['IPTV_Master.m3u']['replaced'], 0)
+
+    def test_unsupported_http_option_is_inconclusive_without_a_probe(self):
+        opaque = self.base.replace(self.old, '#EXTVLCOPT:http-cookie=PRIVATE\n' + self.old)
+        for name in ('IPTV_Master.m3u', 'Vietnam_HBO_Final.m3u'):
+            (self.root / name).write_text(opaque, encoding='utf-8')
+        report, client = self.run_pipeline(catalog(('news.vn', 'Tin tức 1', self.new)), {
+            self.old: HealthResult('unreachable', 'not_found', 404),
+            self.new: HealthResult('reachable', 'http_success', 200),
+        })
+        self.assertEqual(self.output(), opaque)
+        self.assertEqual(client.probed, [])
+
+    def test_malformed_supported_header_cannot_be_silently_omitted(self):
+        opaque = self.base.replace(self.old, '#EXTVLCOPT:http-user-agent\n' + self.old)
+        for name in ('IPTV_Master.m3u', 'Vietnam_HBO_Final.m3u'):
+            (self.root / name).write_text(opaque, encoding='utf-8')
+        report, client = self.run_pipeline(catalog(('news.vn', 'Tin tức 1', self.new)), {
+            self.old: HealthResult('unreachable', 'not_found', 404),
+            self.new: HealthResult('reachable', 'http_success', 200),
+        })
+        self.assertEqual(self.output(), opaque)
+        self.assertEqual(client.probed, [])
+
+    def test_external_edit_during_fetch_is_never_overwritten(self):
+        original_runner = FixtureClient.fetch_catalog
+        external = self.base + '# External edit\n'
+
+        def edit_during_fetch(client, url):
+            (self.root / 'IPTV_Master.m3u').write_text(external, encoding='utf-8')
+            return original_runner(client, url)
+
+        with patch.object(FixtureClient, 'fetch_catalog', new=edit_during_fetch):
+            report, _ = self.run_pipeline(catalog(('news.vn', 'Tin tức 1', self.new)), {
+                self.old: HealthResult('unreachable', 'not_found', 404),
+                self.new: HealthResult('reachable', 'http_success', 200),
+            })
+        self.assertEqual(report['status'], 'blocked')
+        self.assertIn('baseline_changed_during_update', report['reasons'])
+        self.assertEqual(self.output(), external)
+        self.assertEqual(self.output('Vietnam_HBO_Final.m3u'), self.base)
+
+
+if __name__ == '__main__':
+    unittest.main()
