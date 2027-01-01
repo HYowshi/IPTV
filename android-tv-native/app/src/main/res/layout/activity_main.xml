@@ -1,0 +1,82 @@
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="@dimen/screen_padding" android:background="@color/tv_background">
+    <LinearLayout android:id="@+id/header" android:layout_width="0dp" android:layout_height="48dp" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false"
+        app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+        <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_brand" android:importantForAccessibility="no"/>
+        <TextView android:id="@+id/brand" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/brand" android:textColor="@color/tv_text" android:textSize="26sp" android:fontFamily="sans-serif-medium"/>
+        <Button android:id="@+id/browse_home" style="@style/TvButton" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginStart="24dp" android:text="@string/live_tv"/>
+        <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+        <Button android:id="@+id/refresh_playlist" style="@style/TvButton" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/refresh_playlist" android:drawableStart="@drawable/ic_refresh" android:drawableTint="@color/control_text" android:drawablePadding="8dp" android:nextFocusDown="@id/player_view"/>
+        <ImageButton android:id="@+id/browse_options" style="@style/TvIconButton" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="8dp" android:src="@drawable/ic_options" android:contentDescription="@string/options"/>
+        <TextClock android:id="@+id/clock" android:layout_width="88dp" android:layout_height="match_parent" android:layout_marginStart="16dp" android:gravity="end|center_vertical" android:format12Hour="HH:mm" android:format24Hour="HH:mm" android:textColor="@color/tv_text" android:textSize="26sp" android:fontFamily="sans-serif-light" android:importantForAccessibility="no"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/footer" android:layout_width="0dp" android:layout_height="24dp" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="12dp"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent">
+        <TextView android:id="@+id/remote_guide" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/remote_guide" android:textColor="@color/tv_muted" android:textSize="12sp" android:maxLines="1" android:ellipsize="end"/>
+        <TextView android:id="@+id/catalog_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="340dp" android:text="@string/catalog_daily" android:textColor="@color/tv_muted" android:textSize="12sp" android:maxLines="1" android:ellipsize="end"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/advanced_controls" android:layout_width="0dp" android:layout_height="56dp" android:layout_marginBottom="8dp" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false" android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toTopOf="@id/footer">
+        <Button android:id="@+id/import_playlist" style="@style/TvButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:layout_marginEnd="8dp" android:text="@string/import_playlist"/>
+        <Button android:id="@+id/restore" style="@style/TvButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:layout_marginEnd="8dp" android:text="@string/restore_playlist"/>
+        <Spinner android:id="@+id/source_type" style="@style/TvSpinner" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:layout_marginEnd="8dp" android:contentDescription="@string/source_description"/>
+        <Spinner android:id="@+id/quality" style="@style/TvSpinner" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:contentDescription="@string/quality_description"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/sidebar" android:layout_width="@dimen/channel_column_width" android:layout_height="0dp" android:layout_marginTop="16dp" android:layout_marginBottom="8dp" android:orientation="vertical"
+        app:layout_constraintTop_toBottomOf="@id/header" app:layout_constraintStart_toStartOf="parent" app:layout_constraintBottom_toTopOf="@id/advanced_controls" app:layout_goneMarginBottom="8dp">
+        <FrameLayout android:id="@+id/browse_hero" android:layout_width="match_parent" android:layout_height="128dp" android:layout_marginBottom="16dp" android:background="@drawable/stage_background">
+            <ImageView android:layout_width="320dp" android:layout_height="match_parent" android:layout_gravity="end" android:src="@drawable/stage_art" android:scaleType="centerInside" android:alpha="0.7" android:importantForAccessibility="no"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingStart="24dp" android:paddingEnd="260dp" android:gravity="center_vertical">
+                <TextView android:id="@+id/browse_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/browse_title" android:textColor="@color/tv_text" android:textSize="28sp" android:fontFamily="sans-serif-medium" android:maxLines="1" android:ellipsize="end"/>
+                <TextView android:id="@+id/browse_description" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/browse_description" android:textColor="@color/tv_muted" android:textSize="14sp" android:maxLines="1" android:ellipsize="end"/>
+                <Button android:id="@+id/browse_watch" style="@style/TvButton" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginTop="12dp" android:drawableStart="@drawable/ic_channel" android:drawableTint="@color/control_text" android:drawablePadding="8dp" android:text="@string/watch_channel"/>
+            </LinearLayout>
+        </FrameLayout>
+        <LinearLayout android:id="@+id/library_filters" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:baselineAligned="false">
+        <LinearLayout android:id="@+id/library_heading" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/library_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:text="@string/channel_library" android:textColor="@color/tv_text" android:textSize="22sp" android:fontFamily="sans-serif-medium"/>
+                <TextView android:id="@+id/channel_count" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/loading_playlist" android:textColor="@color/tv_muted" android:textSize="12sp" android:maxLines="1" android:ellipsize="end"/>
+            </LinearLayout>
+            <ImageButton android:id="@+id/favorite_filter" style="@style/TvIconButton" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_favorite" android:contentDescription="@string/show_favorites" android:nextFocusDown="@id/search"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/library_search" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="12dp" android:layout_marginBottom="12dp" android:orientation="horizontal" android:baselineAligned="false">
+            <EditText android:id="@+id/search" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginEnd="8dp" android:paddingStart="12dp" android:paddingEnd="8dp" android:background="@drawable/input_background" android:hint="@string/search_hint" android:inputType="textFilter" android:maxLines="1" android:singleLine="true" android:imeOptions="actionSearch" android:textSize="14sp" android:textColor="@color/tv_text" android:textColorHint="@color/tv_muted"/>
+            <Spinner android:id="@+id/group_filter" style="@style/TvSpinner" android:layout_width="138dp" android:layout_height="48dp" android:contentDescription="@string/groups_description"/>
+        </LinearLayout>
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/channels" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:paddingBottom="4dp" android:descendantFocusability="afterDescendants" android:nextFocusRight="@id/player_view"/>
+            <TextView android:id="@+id/empty_channels" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="20dp" android:gravity="center" android:text="@string/no_matches" android:textColor="@color/tv_muted" android:textSize="16sp" android:visibility="gone"/>
+        </FrameLayout>
+    </LinearLayout>
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/viewing_area" android:layout_width="0dp" android:layout_height="0dp" android:layout_marginStart="24dp" android:layout_marginTop="16dp" android:layout_marginBottom="8dp"
+        app:layout_constraintStart_toEndOf="@id/sidebar" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toBottomOf="@id/header" app:layout_constraintBottom_toTopOf="@id/advanced_controls" app:layout_goneMarginStart="0dp" app:layout_goneMarginTop="0dp" app:layout_goneMarginBottom="0dp">
+        <LinearLayout android:id="@+id/now_header" android:layout_width="0dp" android:layout_height="48dp" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false"
+            app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent">
+            <TextView android:id="@+id/now_playing" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/pick_channel" android:textColor="@color/tv_text" android:textSize="24sp" android:fontFamily="sans-serif-medium" android:maxLines="1" android:ellipsize="end"/>
+            <TextView android:id="@+id/playback_badge" android:layout_width="wrap_content" android:layout_height="28dp" android:layout_marginStart="12dp" android:paddingStart="10dp" android:paddingEnd="10dp" android:gravity="center" android:background="@drawable/badge_background" android:text="@string/player_ready" android:textColor="@color/tv_accent" android:textSize="12sp"/>
+        </LinearLayout>
+        <FrameLayout android:id="@+id/player_frame" android:layout_width="0dp" android:layout_height="0dp" android:layout_marginTop="12dp" android:background="#000000"
+            app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toBottomOf="@id/now_header" app:layout_constraintBottom_toTopOf="@id/player_status" app:layout_goneMarginTop="0dp">
+            <com.phimtv.nativeapp.ui.RemotePlayerView android:id="@+id/player_view" android:layout_width="match_parent" android:layout_height="match_parent" android:focusable="true" android:keepScreenOn="false" app:surface_type="surface_view" app:show_buffering="when_playing" app:show_next_button="false" app:show_previous_button="false" app:show_rewind_button="false" app:show_fastforward_button="false" app:show_shuffle_button="false"/>
+            <FrameLayout android:id="@+id/welcome_panel" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/stage_background" android:importantForAccessibility="no">
+                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/stage_art" android:scaleType="fitCenter" android:alpha="0.7" android:layout_marginStart="160dp" android:importantForAccessibility="no"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="28dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="290dp" android:text="@string/welcome_title" android:textColor="@color/tv_text" android:textSize="30sp" android:fontFamily="sans-serif-medium"/>
+                    <TextView android:id="@+id/player_hint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="280dp" android:layout_marginTop="16dp" android:text="@string/start_hint" android:textColor="@color/tv_muted" android:textSize="16sp"/>
+                </LinearLayout>
+            </FrameLayout>
+        </FrameLayout>
+        <TextView android:id="@+id/player_status" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="32dp" android:gravity="center_vertical" android:text="@string/idle_status" android:textColor="@color/tv_muted" android:textSize="12sp" android:maxLines="2" android:ellipsize="end"
+            app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toTopOf="@id/playback_controls"/>
+        <LinearLayout android:id="@+id/playback_controls" android:layout_width="0dp" android:layout_height="48dp" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false"
+            app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent">
+            <Button android:id="@+id/fullscreen" style="@style/TvButton" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/fullscreen" android:drawableStart="@drawable/ic_fullscreen" android:drawableTint="@color/control_text" android:drawablePadding="8dp"/>
+            <Button android:id="@+id/retry" style="@style/TvButton" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginStart="8dp" android:text="@string/retry" android:visibility="gone"/>
+            <ImageButton android:id="@+id/favorite_channel" style="@style/TvIconButton" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="8dp" android:src="@drawable/ic_favorite" android:contentDescription="@string/add_favorite" android:enabled="false"/>
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+            <ImageButton android:id="@+id/options" style="@style/TvIconButton" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="8dp" android:src="@drawable/ic_options" android:contentDescription="@string/options"/>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

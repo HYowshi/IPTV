@@ -22,11 +22,11 @@ const TV_LOW_MEMORY_MODE = (() => {
 // ==================== CONSTANTS ====================
 const REMOTE_DATA_SERVER = 'https://raw.githubusercontent.com/HYowshi/IPTV/main';
 const M3U_FILES = [
-    `${REMOTE_DATA_SERVER}/IPTV_Master.m3u`,
-    `${REMOTE_DATA_SERVER}/Vietnam_HBO_Final.m3u`
+    `${REMOTE_DATA_SERVER}/app_channels.m3u`
 ];
 
-const TV_CACHE_PREFIX = 'tv_cache_';
+// Isolate the curated catalog from cached legacy merged playlists.
+const TV_CACHE_PREFIX = 'tv_catalog_v2_';
 const TV_CACHE_TTL = 10 * 60 * 1000;          // 10 phút fresh
 const TV_STALE_TTL = 60 * 60 * 1000;           // 60 phút stale window
 const TV_LONG_TERM_TTL = 30 * 60 * 1000;  // 30 minutes in LocalStorage

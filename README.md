@@ -93,6 +93,10 @@
 
 ---
 
+## Android TV native 0.2.0
+
+Project Kotlin + Media3: [android-tv-native](android-tv-native/README.md). Giao diện banner/lưới kênh bám bản gốc, remote D-pad, yêu thích, cache logo và nhập M3U; cài song song với Tauri. Native và bản web/Tauri dùng feed [app_channels.m3u](app_channels.m3u) được GitHub cập nhật hằng ngày. Kênh lỗi xác nhận được bị loại khỏi feed; lỗi tạm thời có thời gian chờ để tránh mất hàng loạt. HEAD không bảo đảm phát được trên mọi thiết bị. Workflow Native Android TV cung cấp APK thử nghiệm; xem README để build và đo trên TV Box. Native hiện là phần truyền hình, chưa thay thế toàn bộ tính năng app cũ.
+
 ## 📦 Cài Đặt
 
 ### Windows (EXE Installer)

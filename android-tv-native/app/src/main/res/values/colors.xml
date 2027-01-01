@@ -1,0 +1,11 @@
+<resources>
+    <color name="tv_background">#080F1B</color>
+    <color name="tv_surface">#101D30</color>
+    <color name="tv_surface_high">#182A40</color>
+    <color name="tv_outline">#354B63</color>
+    <color name="tv_text">#F2F6FC</color>
+    <color name="tv_muted">#B8C9DD</color>
+    <color name="tv_accent">#8CE8F5</color>
+    <color name="tv_on_accent">#07111C</color>
+    <color name="tv_warning">#F5CF81</color>
+</resources>

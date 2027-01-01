@@ -1,0 +1,6 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false" android:color="#72859B"/>
+    <item android:state_focused="true" android:color="@color/tv_on_accent"/>
+    <item android:state_pressed="true" android:color="@color/tv_on_accent"/>
+    <item android:color="@color/tv_text"/>
+</selector>

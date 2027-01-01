@@ -77,11 +77,13 @@ Các trường ở cấp gốc:
 | `version` | `1` | Phiên bản cấu trúc cấu hình |
 | `legacy_enabled` | `true` | Đọc thêm danh mục nguồn cũ để tìm luồng thay thế |
 | `legacy_file` | `M3U_list.txt` | Tệp nguồn cũ |
-| `min_success_ratio` | `0.2` | Tỷ lệ tối thiểu nguồn được tải và phân tích thành công để cho phép xuất bản |
+| `min_success_ratio` | `0.2` | Tỷ lệ tối thiểu nguồn chính đã bật trong `sources` được tải/phân tích thành công; không tính danh mục legacy tùy chọn |
 | `max_added_channels` | `200` | Giới hạn số kênh mới được thêm trong một lần chạy |
 | `sources` | Mảng nguồn | Các danh mục có cấu hình rõ ràng |
 
 Mỗi mục trong `sources` có `id`, `url`, `enabled`, `priority`, `allow_new`, `provenance` và `license`. Dùng `id` ổn định, URL danh mục M3U và số nguyên `priority`; số nhỏ hơn được ưu tiên. Đặt `enabled: false` để tạm ngừng nguồn, hoặc `allow_new: false` để chỉ dùng nguồn đó tìm ứng viên thay luồng. Khi thêm nguồn, ghi rõ xuất xứ và thông tin giấy phép mà nguồn công bố.
+
+Cổng nguồn tính tỷ lệ trên các danh mục chính đã bật trong `sources`, sau khi loại URL trùng. Các danh mục từ `M3U_list.txt` chỉ là gợi ý thay thế tùy chọn: lỗi legacy không chặn nguồn chính khỏe, và legacy khỏe không che việc mọi nguồn chính đều lỗi. Với ba nguồn chính và `min_success_ratio: 0.2`, một nguồn chính phân tích thành công đủ để tiếp tục dùng các bước kiểm tra transport; không bắt buộc cả ba cùng thành công. Nếu cấu hình chỉ có legacy và không có nguồn chính, cổng tỷ lệ áp dụng trên legacy để vẫn chặn khi tất cả nguồn đều lỗi. Báo cáo ghi riêng `required_sources_ok` và `required_sources_total` bên cạnh tổng nguồn.
 
 `M3U_list.txt` chấp nhận URL mỗi dòng, bỏ qua dòng trống và dòng chú thích bắt đầu bằng `#`. Có thể thêm hậu tố `|N` với `N` là số nguyên để đặt mức ưu tiên riêng cho dòng đó; các hậu tố khác bị từ chối. Không đặt thông tin tài khoản hoặc khóa bí mật vào nguồn công khai.
 
@@ -95,11 +97,13 @@ Mỗi mục trong `sources` có `id`, `url`, `enabled`, `priority`, `allow_new`,
 | `--probe-limit` | `400` | Ngân sách kiểm tra luồng trong một lần chạy |
 | `--report-dir` | `.iptv-update` | Thư mục báo cáo cục bộ |
 
-Khi hết ngân sách kiểm tra, các luồng còn lại được ghi nhận là chưa xác định/hoãn và bản ghi cũ được giữ. Ngân sách được phân bổ cho cả kênh hiện có lẫn ứng viên; cửa sổ kiểm tra được xoay hằng ngày để không bỏ quên các mục cuối danh sách. Báo cáo không nên được hiểu là đã kiểm tra toàn bộ danh sách. Giới hạn tính theo cặp URL/header; một lần thăm dò có thể được thử lại khi gặp lỗi tạm thời. Có thể tăng giới hạn khi cần, đồng thời cân nhắc thời gian chạy và tải lên máy chủ nguồn.
+Với ngân sách 400, tối đa 200 lượt đầu được dành cho transport đã công bố trong `app_channels.m3u`, kể cả transport không còn xuất hiện ở nguồn. Updater ưu tiên kết quả kiểm tra cũ nhất; mục chưa có lịch sử được kiểm tra trước. Nếu app có tối đa 200 transport hỗ trợ thì mọi transport đó được lên lịch mỗi ngày. Khi app lớn hơn phần dành riêng này, lịch sử được lưu qua các lần chạy giúp xoay mục cũ nhất trước. Phần chưa dùng trong 200 lượt đầu được dành cho playlist lưu trữ; cửa sổ lưu trữ được xoay hằng ngày. Tối đa 100 lượt tiếp theo xét ứng viên thay thế/nâng cấp, phần còn lại dành cho kênh mới, nên việc giữ app hiện tại không chiếm hết cơ hội tìm nguồn mới.
+
+Khi hết ngân sách, transport còn lại được ghi nhận là chưa xác định/hoãn; quy tắc giữ của playlist lưu trữ và cửa sổ cũ bảy/chín ngày của feed app vẫn áp dụng. Báo cáo không nên được hiểu là đã kiểm tra toàn bộ danh sách; `app_deferred` ghi số transport app chưa được kiểm tra trong lần chạy. Giới hạn tính theo cặp URL/header; một lần thăm dò có thể được thử lại khi gặp lỗi tạm thời. Có thể tăng giới hạn khi cần, đồng thời cân nhắc thời gian chạy và tải lên máy chủ nguồn.
 
 Để chỉ kiểm tra việc đọc cấu hình và danh mục mà không thăm dò luồng, dùng `--check none --dry-run`. Chế độ `none` chỉ được phép khi có `--dry-run`, không thể dùng để xuất bản ứng viên chưa kiểm tra.
 
-Nếu tỷ lệ nguồn thành công thấp hơn `min_success_ratio`, số kênh mới vượt `max_added_channels`, đầu vào/đầu ra không hợp lệ hoặc có lỗi khi ghi, cập nhật bị chặn. Updater chuẩn bị kết quả trong vùng tạm, kiểm tra cả hai playlist rồi mới thay tệp đích; nếu bước ghi gặp lỗi, updater khôi phục các tệp đã thay. Nếu đĩa/quyền truy cập tiếp tục chặn cả khôi phục, báo cáo ghi `publish_recovery_required` và giữ bản sao trong thư mục `.iptv-update-stage-*` để khôi phục thủ công; Action không commit lần chạy lỗi. Các bản ghi gốc được giữ để tránh sụt số kênh do một nguồn lỗi.
+Nếu tỷ lệ nguồn chính thành công thấp hơn `min_success_ratio` (hoặc tỷ lệ legacy khi cấu hình chỉ có legacy), số kênh mới vượt `max_added_channels`, đầu vào/đầu ra không hợp lệ hoặc có lỗi khi ghi, cập nhật bị chặn. Updater chuẩn bị kết quả trong vùng tạm, kiểm tra cả hai playlist rồi mới thay tệp đích; nếu bước ghi gặp lỗi, updater khôi phục các tệp đã thay. Nếu đĩa/quyền truy cập tiếp tục chặn cả khôi phục, báo cáo ghi `publish_recovery_required` và giữ bản sao trong thư mục `.iptv-update-stage-*` để khôi phục thủ công; Action không commit lần chạy lỗi. Các bản ghi gốc được giữ để tránh sụt số kênh do một nguồn lỗi.
 
 Đầu vào cũ có dòng `#EXTM3U` thuần bị lặp được sửa theo quy tắc hẹp: chỉ bỏ dòng header lặp không có thuộc tính. Header lặp chứa thuộc tính khác sẽ chặn cập nhật. Khi không có thay đổi và không cần sửa header, updater giữ nguyên byte của tệp cũ.
 

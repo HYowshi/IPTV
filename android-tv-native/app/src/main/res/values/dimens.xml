@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="screen_padding">28dp</dimen>
+    <dimen name="channel_column_width">304dp</dimen>
+</resources>

@@ -1,0 +1,24 @@
+{
+  "platform": "android",
+  "surface": "Android TV channel browser",
+  "mode": "operate",
+  "colors": {
+    "background": "#080F1B",
+    "surface": "#101D30",
+    "elevated": "#182A40",
+    "text": "#F2F6FC",
+    "secondary": "#B8C9DD",
+    "accent": "#8CE8F5"
+  },
+  "spacingDp": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    28
+  ],
+  "minimumTargetDp": 48,
+  "channelRowDp": 68,
+  "font": "Android sans"
+}

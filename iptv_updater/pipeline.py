@@ -18,7 +18,8 @@ from .network import CatalogClient, CatalogError, HealthResult
 from .catalog import parse_source_catalog
 from .cleanup import coverage_preserved, deduplicate_transports
 from .curated import (APP_PLAYLIST, APP_STATUS, HEALTH_STATE, build_feed, json_bytes,
-                      load_health, previous_entries, settings as feed_settings, update_health)
+                      load_health, previous_entries, request_key as health_request_key,
+                      settings as feed_settings, update_health)
 from .selection import channel_key, choose_candidate, same_channel
 from .playlist import (Entry, Playlist, parse_playlist,
                        render_playlist, repair_redundant_headers)
@@ -41,6 +42,7 @@ class Source:
     priority: int = 100
     allow_new: bool = False
     header_mode: str = 'strict'
+    legacy: bool = False
 
 
 @dataclass(frozen=True)
@@ -101,7 +103,7 @@ def _settings(root, config_path):
                     priority = int(suffix.strip())
                 if not _http_url(line.strip()):
                     raise ValueError()
-                sources.append(Source(f'legacy-{number:03}', line.strip(), priority, False))
+                sources.append(Source(f'legacy-{number:03}', line.strip(), priority, False, legacy=True))
         sources.sort(key=lambda s: (s.priority, s.id))
         unique, seen, ids = [], set(), set()
         for source in sources:
@@ -259,6 +261,8 @@ def _write_report(report, directory):
              f"Catalogs: {report.get('sources_ok', 0)}/{report.get('sources_total', 0)} parsed successfully.",
              f"Potential new channel names: {report.get('new_candidate_names', 0)} (not yet verified as playable).",
              f"HEAD probes: {report.get('probes', {}).get('checked', 0)} (reachability only; no playback guarantee).", '']
+    if 'required_sources_total' in report:
+        lines += [f"Publication source gate: {report['required_sources_ok']}/{report['required_sources_total']} configured catalogs parsed; legacy replacement sources are optional.", '']
     for name, counts in report['outputs'].items():
         lines.append(f"- {name}: {counts['before']} -> {counts['after']}; replaced={counts['replaced']}, added={counts['added']}, protected_retained={counts['protected_retained']}")
     if report['reasons']:
@@ -330,7 +334,15 @@ def run_update(root, config_path, report_dir, *, client=None, check='head', work
                 candidate = Candidate(entry, source)
                 candidates.append(candidate)
                 index[channel_key(entry)].append(candidate)
-        if report['sources_ok'] / len(sources) < settings.get('min_success_ratio', 0.2):
+        # Legacy catalogs are optional replacement hints. A long obsolete
+        # legacy list must not prevent healthy configured catalogs refreshing
+        # the app, or allow legacy successes to mask all primary failures.
+        required = [(source, playlist) for source, playlist, _, _ in fetched if not source.legacy]
+        if not required:
+            required = [(source, playlist) for source, playlist, _, _ in fetched]
+        report['required_sources_total'] = len(required)
+        report['required_sources_ok'] = sum(playlist is not None for _, playlist in required)
+        if report['required_sources_ok'] / len(required) < settings.get('min_success_ratio', 0.2):
             raise UpdateError('source_success_below_threshold')
         for name in OUTPUTS:
             source = Source('existing-' + Path(name).stem, '', 100000, False)
@@ -338,11 +350,24 @@ def run_update(root, config_path, report_dir, *, client=None, check='head', work
                 if not entry.protected and _http_url(entry.url):
                     index[channel_key(entry)].append(Candidate(entry, source))
         probes = Probes(client, probe_limit, workers, check == 'head')
+        app_todo = []
+        priority_budget = probe_limit // 2
+        if feed_config['enabled']:
+            # Recheck the published app transports first, including those no
+            # longer present upstream. Oldest-first persistence fairly rotates
+            # catalogs larger than the daily reserve without starving a tail.
+            app_todo = _unique_entries(prior_feed)
+            app_todo.sort(key=lambda entry: (
+                prior_health.get(health_request_key(entry, _headers), {}).get('checked_at_utc', ''),
+                health_request_key(entry, _headers)))
+            probes.run(app_todo, priority_budget)
         # Rotate the baseline window daily so a finite budget does not starve later entries.
         baseline_todo = _unique_entries(old_entries)
-        baseline_budget = max(1, probe_limit // 2)
+        baseline_budget = max(0, max(1, priority_budget) - len(probes.cache))
+        if not feed_config['enabled']:
+            baseline_budget = max(1, priority_budget)
         if baseline_todo:
-            offset = (int(time.time() // 86400) * baseline_budget) % len(baseline_todo)
+            offset = (int(time.time() // 86400) * max(1, baseline_budget)) % len(baseline_todo)
             baseline_todo = baseline_todo[offset:] + baseline_todo[:offset]
         probes.run(baseline_todo, baseline_budget)
         replacement_todo = []
@@ -399,13 +424,14 @@ def run_update(root, config_path, report_dir, *, client=None, check='head', work
                               else text.encode('utf-8'))
         states = Counter(result.state for result in probes.cache.values())
         report['probes'] = {'checked': len(probes.cache), 'limit': probe_limit, **dict(states),
+                            'app_deferred': sum(_probe_key(e) not in probes.cache for e in app_todo),
                             'baseline_deferred': sum(_probe_key(e) not in probes.cache for e in _unique_entries(old_entries)),
                             'replacement_deferred': sum(_probe_key(e) not in probes.cache for e in _unique_entries(replacement_todo)),
                             'new_deferred': sum(_probe_key(e) not in probes.cache for e in _unique_entries(c.entry for c in new_candidates))}
         if report['outputs'][SUPPLEMENT]['added'] > settings.get('max_added_channels', 200):
             raise UpdateError('new_channel_limit_exceeded')
         if feed_config['enabled']:
-            pool = [c.entry for c in candidates] + old_entries
+            pool = [c.entry for c in candidates] + old_entries + list(prior_feed)
             observed = [(entry, probes.cache[_probe_key(entry)]) for entry in _unique_entries(pool)
                         if _probe_key(entry) in probes.cache]
             current_health = update_health(prior_health, observed, headers=_headers, now=now)

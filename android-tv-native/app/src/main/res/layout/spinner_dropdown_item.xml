@@ -1,0 +1,1 @@
+<TextView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:paddingStart="20dp" android:paddingEnd="20dp" android:textColor="@color/tv_text" android:textSize="16sp" android:maxLines="1" android:ellipsize="end" android:background="@drawable/control_background"/>

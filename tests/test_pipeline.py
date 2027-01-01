@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -8,6 +9,8 @@ from iptv_updater.network import CatalogError, HealthResult
 from iptv_updater.pipeline import run_update
 from iptv_updater.playlist import parse_playlist
 from iptv_updater.selection import Quality
+from iptv_updater.curated import request_key
+from iptv_updater.pipeline import _headers
 
 
 def catalog(*entries):
@@ -346,6 +349,104 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(self.output(), self.base)
         self.assertFalse((self.root / 'app_channels.m3u').exists())
         self.assertFalse((self.root / '.iptv-state/health.json').exists())
+
+    def seed_app_health(self, rows, now, ages):
+        raw = catalog(*rows)
+        (self.root / 'app_channels.m3u').write_text(raw, encoding='utf-8')
+        records = {}
+        for row, age in zip(parse_playlist(raw).entries, ages):
+            stamp = (now - timedelta(days=age)).isoformat()
+            records[request_key(row, _headers)] = {
+                'state': 'reachable', 'reason': 'ok', 'status': 200,
+                'checked_at_utc': stamp, 'last_reachable_utc': stamp,
+            }
+        state = self.root / '.iptv-state/health.json'
+        state.parent.mkdir(exist_ok=True)
+        state.write_text(json.dumps({'version': 1, 'entries': records}), encoding='utf-8')
+
+    def test_published_app_transport_is_checked_before_a_large_legacy_baseline(self):
+        self.settings['app_feed'] = {'enabled': True}
+        rows = [(f'old-{i}', f'Archive {i}', f'https://channel.invalid/archive-{i}') for i in range(1000)]
+        for name in ('IPTV_Master.m3u', 'Vietnam_HBO_Final.m3u'):
+            (self.root / name).write_text(catalog(*rows), encoding='utf-8')
+        now = datetime.now(timezone.utc)
+        self.seed_app_health([('app.vn', 'App channel', self.new)], now, [6.9])
+        with patch('iptv_updater.pipeline.time.time', return_value=0):
+            report, client = self.run_pipeline(health={self.new: HealthResult('reachable', 'ok', 200)})
+        self.assertEqual(client.probed[0][0], self.new)
+        self.assertLessEqual(len(client.probed), 400)
+        self.assertEqual(report['probes']['app_deferred'], 0)
+        self.assertEqual(report['app_feed']['channel_count'], 1)
+        self.assertEqual(report['app_feed']['fresh_channels'], 1)
+        self.assertIn(self.new, self.output('app_channels.m3u'))
+
+    def test_app_reserve_checks_oldest_first_and_still_checks_new_candidates(self):
+        self.settings['app_feed'] = {'enabled': True}
+        now = datetime.now(timezone.utc)
+        rows = [('recent', 'Recent', 'https://channel.invalid/recent'),
+                ('oldest', 'Oldest', 'https://channel.invalid/oldest'),
+                ('older', 'Older', 'https://channel.invalid/older')]
+        self.seed_app_health(rows, now, [1, 6, 5])
+        fresh = 'https://channel.invalid/brand-new'
+        report, client = self.run_pipeline(catalog(('brand-new', 'Brand new', fresh)),
+            {fresh: HealthResult('reachable', 'ok', 200)}, probe_limit=4)
+        self.assertEqual([url for url, _ in client.probed[:2]], [rows[1][2], rows[2][2]])
+        self.assertIn(fresh, [url for url, _ in client.probed])
+        self.assertLessEqual(len(client.probed), 4)
+        self.assertEqual(report['probes']['app_deferred'], 1)
+
+    def test_persisted_oldest_first_rotation_checks_every_large_app_entry(self):
+        self.settings['app_feed'] = {'enabled': True}
+        now = datetime.now(timezone.utc)
+        rows = [(f'app-{i}', f'App {i}', f'https://channel.invalid/app-{i}') for i in range(6)]
+        self.seed_app_health(rows, now, [5.9, 5.8, 5.7, 5.6, 5.5, 5.4])
+        checked = set()
+        for day in range(3):
+            with patch('iptv_updater.pipeline.datetime') as clock:
+                clock.now.return_value = now + timedelta(days=day)
+                report, client = self.run_pipeline(
+                    health={row[2]: HealthResult('reachable', 'ok', 200) for row in rows}, probe_limit=4)
+            checked.update(url for url, _ in client.probed)
+            self.assertLessEqual(len(client.probed), 4)
+        self.assertTrue({row[2] for row in rows}.issubset(checked))
+        self.assertEqual(report['app_feed']['channel_count'], 6)
+
+    def test_failed_optional_legacy_sources_do_not_block_a_healthy_primary(self):
+        self.settings['legacy_enabled'] = True
+        legacy_urls = [f'https://legacy.invalid/catalog-{i}' for i in range(10)]
+        (self.root / 'M3U_list.txt').write_text('\n'.join(legacy_urls), encoding='utf-8')
+        self.settings['min_success_ratio'] = 0.75
+        (self.root / 'sources.json').write_text(json.dumps(self.settings), encoding='utf-8')
+        client = FixtureClient({self.source: self.base, **{url: CatalogError('timeout') for url in legacy_urls}})
+        report = run_update(self.root, self.root / 'sources.json', self.root / 'report', client=client)
+        self.assertEqual(report['status'], 'unchanged')
+        self.assertEqual(report['sources_ok'], 1)
+        self.assertEqual(report['sources_total'], 11)
+        self.assertEqual(report['required_sources_ok'], 1)
+        self.assertEqual(report['required_sources_total'], 1)
+
+    def test_legacy_successes_cannot_mask_all_primary_sources_failing(self):
+        self.settings['legacy_enabled'] = True
+        legacy = 'https://legacy.invalid/catalog'
+        (self.root / 'M3U_list.txt').write_text(legacy, encoding='utf-8')
+        (self.root / 'sources.json').write_text(json.dumps(self.settings), encoding='utf-8')
+        client = FixtureClient({self.source: CatalogError('timeout'), legacy: self.base})
+        report = run_update(self.root, self.root / 'sources.json', self.root / 'report', client=client)
+        self.assertEqual(report['status'], 'blocked')
+        self.assertIn('source_success_below_threshold', report['reasons'])
+        self.assertEqual(report['required_sources_ok'], 0)
+
+    def test_legacy_only_configuration_still_has_a_success_gate(self):
+        self.settings['legacy_enabled'] = True
+        self.settings['sources'] = []
+        legacy = 'https://legacy.invalid/catalog'
+        (self.root / 'M3U_list.txt').write_text(legacy, encoding='utf-8')
+        (self.root / 'sources.json').write_text(json.dumps(self.settings), encoding='utf-8')
+        client = FixtureClient({legacy: self.base})
+        report = run_update(self.root, self.root / 'sources.json', self.root / 'report', client=client)
+        self.assertEqual(report['status'], 'unchanged')
+        self.assertEqual(report['required_sources_ok'], 1)
+        self.assertEqual(report['required_sources_total'], 1)
 
 
 if __name__ == '__main__':
