@@ -1,5 +1,21 @@
 # Cập nhật IPTV có kiểm soát
 
+## Danh mục dành cho app
+
+App đọc `app_channels.m3u`. Hai tệp `IPTV_Master.m3u` và `Vietnam_HBO_Final.m3u` tiếp tục giữ danh mục lưu trữ, kể cả mục chưa xác định. `catalog-status.json` công khai thời gian cập nhật, số kênh vừa kiểm tra/đang chờ kiểm tra và số transport bị loại; không chứa URL, header, token hoặc tên kênh.
+
+Quy tắc riêng cho danh mục app:
+
+- Chỉ xét HTTP(S) không có chỉ thị bảo vệ và dùng header được hỗ trợ. Loại UDP/multicast và header chưa mô hình hóa.
+- Kênh mới cần kết quả `HEAD 2xx` trong ba ngày gần nhất. Mục cũ chưa từng có bằng chứng tốt không tự trở thành kênh hoạt động.
+- Với cùng tên chuẩn hóa và định danh không xung đột, ưu tiên transport khỏe gần đây, rồi so chất lượng khai báo trong metadata/tên; khi bằng nhau giữ thứ tự ưu tiên nguồn. Không suy ra chất lượng từ URL hoặc chỉ từ bitrate khác codec.
+- Loại khỏi app ngay khi lần kiểm tra mới nhất xác nhận `404/410`. `403/405`, timeout và lỗi mạng là chưa xác định. Chỉ kênh đã có trong app và từng khỏe được giữ tối đa bảy ngày từ lần khỏe gần nhất.
+- Mức giảm chưa xác định mặc định giới hạn 25% mỗi lần chạy để tránh mất hàng loạt do sự cố tạm thời; có thể kéo dài những mục cũ trong khoảng bảy đến chín ngày. Hết chín ngày vẫn bị loại. Lỗi `404/410` và transport không hỗ trợ luôn bị loại kể cả vượt mức giảm này.
+
+`.iptv-state/health.json` được commit cùng feed để giữ lịch sử qua các runner GitHub mới. Nó chỉ chứa SHA-256 của cặp URL/header đầy đủ, mã trạng thái cố định và thời gian kiểm tra/thành công gần nhất; không lưu chính URL/header hoặc response body. Dữ liệu không được kiểm tra hơn 30 ngày được bỏ khi cập nhật. Cấu hình `app_feed` trong `iptv_sources.json` đặt `fresh_days`, `stale_days`, `hard_stale_days`, `max_drop_ratio` và `enabled`.
+
+Tín hiệu `HEAD` là khả năng truy cập HTTP, không xác nhận hình/tiếng hoặc chất lượng phát. Chất lượng là khai báo nguồn. Updater không phát media, không tải segment, variant, key hoặc license và không dùng ffmpeg. Helper `hls_metadata.py` chỉ đọc một manifest văn bản được cung cấp rõ ràng trong giới hạn kích thước/thời gian, không theo tham chiếu; daily workflow không tự gọi helper này. Hàm `run_update(..., quality_callback=...)` cho phép truyền metadata đã thu được độc lập vào cùng bộ chọn; mặc định chỉ dùng khai báo danh mục/tên.
+
 `UpdateIPTV.py` cập nhật `IPTV_Master.m3u` và `Vietnam_HBO_Final.m3u` bằng Python 3.12, chỉ dùng thư viện chuẩn. Chạy lệnh tại thư mục gốc của repository. Không cần cài thêm gói bằng `pip`.
 
 ## Chạy thử trước khi xuất bản
@@ -9,7 +25,7 @@ python -m unittest discover -s tests -v
 python UpdateIPTV.py --config iptv_sources.json --root . --report-dir .iptv-update --check head --workers 12 --timeout 6 --probe-limit 400 --dry-run
 ```
 
-Chế độ `--dry-run` tải danh mục nguồn, phân tích và lập kế hoạch cập nhật, nhưng không ghi hai playlist. Xem `.iptv-update/summary.md` và `.iptv-update/report.json` để biết số lượng nguồn thành công, kênh được đề xuất thêm/thay thế, mục bị hoãn và lý do chặn.
+Chế độ `--dry-run` tải danh mục nguồn, phân tích và lập kế hoạch cập nhật, nhưng không ghi playlist, feed app, trạng thái hoặc lịch sử HEAD. Xem `.iptv-update/summary.md` và `.iptv-update/report.json` để biết số lượng nguồn thành công, kênh được đề xuất thêm/thay thế, mục bị hoãn và lý do chặn.
 
 Sau khi kiểm tra báo cáo, bỏ `--dry-run` để cho phép ghi kết quả đã qua kiểm tra:
 
@@ -23,11 +39,13 @@ Mã thoát `0` có nghĩa là lần chạy an toàn, không có thay đổi ho�
 
 Mọi bản ghi trong hai playlist hiện có đều được giữ lại. Updater không xóa kênh chỉ vì nguồn không truy cập được hoặc một lần kiểm tra không thành công. Các chỉ thị đi kèm bản ghi M3U được đọc cùng bản ghi để tránh làm mất thông tin khi xử lý.
 
-Một luồng cũ chỉ được thay khi đồng thời đáp ứng các điều kiện sau:
+Một luồng cũ hỏng chỉ được thay khi đồng thời đáp ứng các điều kiện sau:
 
 1. Luồng cũ trả về HTTP `404` hoặc `410` qua `HEAD`.
-2. Tên kênh chuẩn hóa trùng chính xác. Nếu cả hai có `tvg-id`, định danh đó cũng phải trùng. Chuẩn hóa chữ hoa/thường, dấu kết hợp và khoảng trắng; vẫn giữ số kênh, nhãn chất lượng, dấu câu và vùng miền, không ghép theo tên gần giống.
+2. Tên kênh chuẩn hóa trùng chính xác. Nếu cả hai có `tvg-id`, định danh ổn định đó cũng phải trùng. Chuẩn hóa chữ hoa/thường, dấu kết hợp, khoảng trắng và nhãn chất lượng đã biết; giữ số kênh, dấu câu, timeshift và vùng miền, không ghép tên gần giống.
 3. Ứng viên trả về HTTP `2xx` qua `HEAD`.
+
+Một transport hiện còn khỏe cũng có thể được nâng cấp khi ứng viên cùng kênh còn khỏe và có bằng chứng chất lượng khai báo cao hơn có thể so sánh: chiều cao đã biết, sau đó FPS khi cùng chiều cao, hoặc bitrate khi cùng chiều cao/FPS/codec. Nếu chất lượng hiện tại chưa biết thì không đoán để thay. Metadata hiển thị của bản ghi lưu trữ được giữ khi đổi transport.
 
 `403`, `405`, timeout, lỗi mạng và mục chưa được kiểm tra đều là **chưa xác định**, không phải bằng chứng để xóa hoặc thay kênh. Nếu chưa tìm được ứng viên đạt điều kiện, bản ghi cũ vẫn được giữ. Khi nhiều nguồn có cùng ứng viên, giá trị `priority` nhỏ hơn được ưu tiên.
 
@@ -39,10 +57,12 @@ Các bản ghi có chỉ thị bảo vệ được giữ nguyên như dữ liệ
 
 ## Nguồn mặc định và cấu hình
 
-`iptv_sources.json` bật sẵn hai danh mục cộng đồng của iptv-org:
+`iptv_sources.json` bật nguồn HTTP All-In-One do người dùng chọn và hai danh mục cộng đồng iptv-org:
 
 | Danh mục | Phạm vi | Mặc định |
 | --- | --- | --- |
+| `khanh71/All-In-One-IPTV/http-iptv.m3u` | Danh mục HTTP(S) người dùng chọn; không sao chép mã generator | Bật, cho phép xét kênh mới |
+| `khanh71/All-In-One-IPTV/iptv.m3u8` | Multicast UDP yêu cầu mạng phù hợp | Tắt; chỉ tham khảo |
 | `countries/vn.m3u` | Kênh gắn với Việt Nam | Bật, cho phép xét kênh mới |
 | `languages/vie.m3u` | Kênh tiếng Việt | Bật, cho phép xét kênh mới |
 | Danh mục tin tức | Nguồn mở rộng tùy chọn | Tắt |
@@ -91,8 +111,18 @@ Workflow `.github/workflows/update_iptv.yml` chạy kiểm thử trước update
 - **Lịch hằng ngày** lúc `17:00 UTC`, tức `00:00` ngày hôm sau tại Việt Nam: chạy updater và cho phép xuất bản nếu mọi bước kiểm tra thành công.
 - **Run workflow**: `dry_run` mặc định được chọn. Bỏ chọn khi muốn cho phép ghi và đẩy hai playlist đã được xác thực.
 
-`concurrency` giới hạn một lần chạy cùng repository và ref tại một thời điểm, không hủy lần đang chạy. Quyền ghi repository chỉ cấp cho job cập nhật. Action chỉ stage/commit `IPTV_Master.m3u` và `Vietnam_HBO_Final.m3u`; không có thay đổi thì không tạo commit. Push dùng nhánh hiện tại và không ép ghi đè. Nếu nhánh có commit mới khiến push bị từ chối, kiểm tra và chạy lại workflow trên phiên bản mới.
+`concurrency` giới hạn một lần chạy cùng repository và ref tại một thời điểm, không hủy lần đang chạy. Quyền ghi repository chỉ cấp cho job cập nhật. Action stage/commit hai playlist lưu trữ, `app_channels.m3u`, `catalog-status.json` và `.iptv-state/health.json`; không có thay đổi thì không tạo commit. Push dùng nhánh hiện tại và không ép ghi đè. Nếu nhánh có commit mới khiến push bị từ chối, kiểm tra và chạy lại workflow trên phiên bản mới. Feed/trạng thái/lịch sử và hai playlist được chuẩn bị rồi xuất bản cùng một giao dịch có khôi phục khi lỗi.
 
-Cuối job cập nhật, Action luôn cố gắng đưa bản tóm tắt đã làm sạch vào trang Summary và tải artifact `iptv-update-report`, chỉ gồm `report.json` và `summary.md`, lưu trong 7 ngày. Báo cáo vẫn được thu thập khi updater chặn xuất bản; nếu lỗi xảy ra trước khi có báo cáo, Summary sẽ thông báo thiếu báo cáo. Artifact không chứa playlist, bản sao lưu, URL luồng hay thông tin xác thực.
+Cuối job cập nhật, Action luôn cố gắng đưa bản tóm tắt đã làm sạch vào trang Summary và tải artifact `iptv-update-report`, gồm `report.json`, `summary.md` và `catalog-status.json`, lưu trong 7 ngày. Báo cáo vẫn được thu thập khi updater chặn xuất bản; nếu lỗi xảy ra trước khi có báo cáo, Summary sẽ thông báo thiếu báo cáo. Artifact không chứa playlist, bản sao lưu, URL luồng hay thông tin xác thực.
+
+## So sánh offline
+
+`CompareIPTV.py` không tạo network client. Nó đọc danh mục cục bộ cùng cache HEAD/metadata được cung cấp, viết JSON/CSV/Markdown đã che URL và payload. Ví dụ (đường dẫn là tệp đã có cục bộ):
+
+```bash
+python CompareIPTV.py --source-path .iptv-update/reference/all-in-one/http-iptv.m3u --udp-source-path .iptv-update/reference/all-in-one/iptv.m3u8 --health-cache .iptv-update/channel-comparison/health.json --quality-cache .iptv-update/channel-comparison/quality-cache.json --report-dir .iptv-update/comparison-report
+```
+
+Cache HEAD quá 12 giờ hoặc không hợp lệ được xem là chưa xác định. Báo cáo phân biệt thiếu metadata với metadata tốt hơn và không diễn giải kết quả HEAD thành đã phát thử.
 
 Các script cũ như `Xtreamlist2M3u.py`, `M3U_list.py`, `VTV_sort.py`, `SyncMasterStreams.py` và `ChannelLogoFinder.py` không còn được gọi từ Action này. Workflow mới dùng một kế hoạch cập nhật và bộ kiểm tra chung trước khi ghi kết quả.

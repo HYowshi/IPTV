@@ -15,7 +15,12 @@ from pathlib import Path
 from urllib.parse import urldefrag, urlsplit
 
 from .network import CatalogClient, CatalogError, HealthResult
-from .playlist import (Entry, Playlist, compatible_entries, parse_playlist,
+from .catalog import parse_source_catalog
+from .cleanup import coverage_preserved, deduplicate_transports
+from .curated import (APP_PLAYLIST, APP_STATUS, HEALTH_STATE, build_feed, json_bytes,
+                      load_health, previous_entries, settings as feed_settings, update_health)
+from .selection import channel_key, choose_candidate, same_channel
+from .playlist import (Entry, Playlist, parse_playlist,
                        render_playlist, repair_redundant_headers)
 
 OUTPUTS = ('IPTV_Master.m3u', 'Vietnam_HBO_Final.m3u')
@@ -35,6 +40,7 @@ class Source:
     url: str
     priority: int = 100
     allow_new: bool = False
+    header_mode: str = 'strict'
 
 
 @dataclass(frozen=True)
@@ -63,16 +69,20 @@ def _settings(root, config_path):
             raise ValueError()
         if isinstance(limit, bool) or not isinstance(limit, int) or not 0 <= limit <= 2000:
             raise ValueError()
+        settings['app_feed'] = feed_settings(settings.get('app_feed', {}))
         sources = []
         for item in settings['sources']:
             if not isinstance(item.get('enabled', True), bool):
                 raise ValueError()
             if not item.get('enabled', True):
                 continue
-            source = Source(item['id'], item['url'], item.get('priority', 100), item.get('allow_new', False))
+            source = Source(item['id'], item['url'], item.get('priority', 100),
+                            item.get('allow_new', False), item.get('header_mode', 'strict'))
             if not re.fullmatch(r'[a-zA-Z0-9_-]{1,64}', source.id) or not _http_url(source.url):
                 raise ValueError()
             if type(source.priority) is not int or not isinstance(source.allow_new, bool):
+                raise ValueError()
+            if source.header_mode not in ('strict', 'merge_preamble'):
                 raise ValueError()
             sources.append(source)
         if not isinstance(settings.get('legacy_enabled', False), bool):
@@ -116,7 +126,7 @@ def _fetch(source, client):
             text, base_url = document.text, document.base_url
         else:
             text, base_url = client.fetch_catalog(source.url), source.url
-        playlist = parse_playlist(text, base_url=base_url)
+        playlist = parse_source_catalog(text, base_url=base_url, header_mode=source.header_mode)
         if not playlist.entries:
             return source, None, 'empty_catalog', {}
         return source, playlist, 'ok', {}
@@ -208,25 +218,32 @@ class Probes:
 
 
 def _publish(root, originals, proposed):
-    """Stage/validate both files before replacing; restore on a later write failure."""
+    """Stage the complete publication and restore on a later write failure."""
     stage = Path(tempfile.mkdtemp(prefix='.iptv-update-stage-', dir=root))
     written = []
     preserve_recovery = False
     try:
-        for name in OUTPUTS:
+        for name in proposed:
+            (stage / name).parent.mkdir(parents=True, exist_ok=True)
             (stage / name).write_bytes(proposed[name])
-            (stage / (name + '.backup')).write_bytes(originals[name])
+            if originals[name] is not None:
+                (stage / (name + '.backup')).write_bytes(originals[name])
         # A concurrent local edit must never be overwritten by a stale snapshot.
-        if any((root / name).read_bytes() != originals[name] for name in OUTPUTS):
+        if any(((root / name).read_bytes() if (root / name).exists() else None) != originals[name]
+               for name in proposed):
             raise UpdateError('baseline_changed_during_update')
-        for name in OUTPUTS:
+        for name in proposed:
             if proposed[name] != originals[name]:
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
                 os.replace(stage / name, root / name)
                 written.append(name)
     except OSError:
         for name in reversed(written):
             try:
-                os.replace(stage / (name + '.backup'), root / name)
+                if originals[name] is None:
+                    (root / name).unlink()
+                else:
+                    os.replace(stage / (name + '.backup'), root / name)
             except OSError:
                 preserve_recovery = True
         raise UpdateError('publish_recovery_required' if preserve_recovery else 'publish_failed_rolled_back') from None
@@ -249,12 +266,16 @@ def _write_report(report, directory):
     failed = [s['id'] + ':' + s.get('reason', s['state']) for s in report['sources'] if s['state'] != 'ok']
     if failed:
         lines += ['', 'Failed source IDs: ' + ', '.join(failed)]
+    if 'app_feed' in report:
+        feed = report['app_feed']
+        lines += ['', f"App catalog: {feed['channel_count']} channels; fresh={feed['fresh_channels']}, stale={feed['stale_channels']}, drop-guard-retained={feed['drop_guard_retained']}.",
+                  'Confirmed unreachable and unsupported/protected transports are suppressed in the app catalog.']
     lines += ['', 'Existing entries are retained when unavailable or uncertain. No media body was downloaded.', '']
     (directory / 'summary.md').write_text('\n'.join(lines), encoding='utf-8')
 
 
 def run_update(root, config_path, report_dir, *, client=None, check='head', workers=12,
-               timeout=6, probe_limit=400, dry_run=False):
+               timeout=6, probe_limit=400, dry_run=False, quality_callback=None):
     root, report_dir = Path(root).resolve(), Path(report_dir).resolve()
     report = {'version': 1, 'checked_at_utc': datetime.now(timezone.utc).isoformat(timespec='seconds'),
               'status': 'blocked', 'reasons': [], 'sources': [], 'outputs': {},
@@ -266,6 +287,14 @@ def run_update(root, config_path, report_dir, *, client=None, check='head', work
             raise UpdateError('invalid_limits')
         settings, sources = _settings(root, config_path)
         originals, baselines, header_repairs = {}, {}, {}
+        feed_config = settings['app_feed']
+        now = datetime.now(timezone.utc)
+        if feed_config['enabled']:
+            for name in (APP_PLAYLIST, APP_STATUS, HEALTH_STATE):
+                path = root / name
+                originals[name] = path.read_bytes() if path.exists() else None
+            prior_feed = previous_entries(originals[APP_PLAYLIST])
+            prior_health = load_health(root / HEALTH_STATE, now=now)
         for name in OUTPUTS:
             try:
                 raw = (root / name).read_bytes()
@@ -280,12 +309,12 @@ def run_update(root, config_path, report_dir, *, client=None, check='head', work
                 header_repairs[name] = repaired != original_text
             except (OSError, UnicodeError, ValueError):
                 raise UpdateError('invalid_baseline') from None
-        client = client or CatalogClient(timeout=timeout, retries=1, per_host=2)
+        client = client or CatalogClient(timeout=timeout, retries=1, per_host=2, head_redirects=5)
         report['sources_total'] = len(sources)
         with ThreadPoolExecutor(max_workers=workers) as executor:
             fetched = list(executor.map(lambda source: _fetch(source, client), sources))
         old_entries = [entry for name in OUTPUTS for entry in baselines[name].entries]
-        old_names = {entry.normalized_name for entry in old_entries}
+        old_names = {channel_key(entry) for entry in old_entries}
         candidates, index = [], defaultdict(list)
         for source, playlist, state, details in fetched:
             count = len(playlist.entries) if playlist else 0
@@ -294,15 +323,20 @@ def run_update(root, config_path, report_dir, *, client=None, check='head', work
                 continue
             report['sources_ok'] += 1
             for entry in playlist.entries:
-                if not entry.normalized_name or entry.protected or not _http_url(entry.url):
+                if not channel_key(entry) or entry.protected or not _http_url(entry.url):
                     continue
-                if entry.normalized_name not in old_names and not source.allow_new:
+                if channel_key(entry) not in old_names and not source.allow_new:
                     continue
                 candidate = Candidate(entry, source)
                 candidates.append(candidate)
-                index[entry.normalized_name].append(candidate)
+                index[channel_key(entry)].append(candidate)
         if report['sources_ok'] / len(sources) < settings.get('min_success_ratio', 0.2):
             raise UpdateError('source_success_below_threshold')
+        for name in OUTPUTS:
+            source = Source('existing-' + Path(name).stem, '', 100000, False)
+            for entry in baselines[name].entries:
+                if not entry.protected and _http_url(entry.url):
+                    index[channel_key(entry)].append(Candidate(entry, source))
         probes = Probes(client, probe_limit, workers, check == 'head')
         # Rotate the baseline window daily so a finite budget does not starve later entries.
         baseline_todo = _unique_entries(old_entries)
@@ -313,50 +347,55 @@ def run_update(root, config_path, report_dir, *, client=None, check='head', work
         probes.run(baseline_todo, baseline_budget)
         replacement_todo = []
         for old in old_entries:
-            if not old.protected and probes.get(old).state == 'unreachable':
-                replacement_todo.extend(c.entry for c in index[old.normalized_name]
-                                        if compatible_entries(old, c.entry))
+            if not old.protected and probes.get(old).state in ('reachable', 'unreachable'):
+                replacement_todo.extend(c.entry for c in index[channel_key(old)]
+                                        if same_channel(old, c.entry))
+        if feed_config['enabled']:
+            # A healthy app alternative does not authorize an archive edit.
+            replacement_todo.extend(c.entry for c in candidates if channel_key(c.entry) in old_names)
         # Reserve room for newly discovered channels even when old feeds have many variants.
         probes.run(replacement_todo, max(1, probe_limit // 4), rotate=True)
-        new_candidates = [c for c in candidates if c.source.allow_new and c.entry.normalized_name not in old_names]
+        new_candidates = [c for c in candidates if c.source.allow_new and channel_key(c.entry) not in old_names]
         probes.run((c.entry for c in new_candidates), rotate=True)
-        report['new_candidate_names'] = len({c.entry.normalized_name for c in new_candidates})
+        report['new_candidate_names'] = len({channel_key(c.entry) for c in new_candidates})
         proposed = {}
         for name in OUTPUTS:
             baseline = baselines[name]
-            entries, replaced = [], 0
+            entries, replaced, upgraded = [], 0, 0
             for old in baseline.entries:
                 chosen = old
-                if not old.protected and probes.get(old).state == 'unreachable':
-                    for candidate in index[old.normalized_name]:
-                        if compatible_entries(old, candidate.entry) and probes.get(candidate.entry).state == 'reachable':
-                            chosen = old.with_transport(candidate.entry)
-                            replaced += int(chosen.lines != old.lines)
-                            break
+                selection = choose_candidate(old, (c.entry for c in index[channel_key(old)]), probes.get,
+                                             quality_callback=quality_callback)
+                if selection.entry.lines != old.lines:
+                    chosen = old.with_transport(selection.entry)
+                    replaced += int(chosen.lines != old.lines)
+                    upgraded += int(selection.reason == 'upgrade_declared_quality' and chosen.lines != old.lines)
                 entries.append(chosen)
             added = 0
             if name == SUPPLEMENT:
                 seen_names = set(old_names)
                 for candidate in new_candidates:
                     entry = candidate.entry
-                    if entry.normalized_name in seen_names or probes.get(entry).state != 'reachable':
+                    if channel_key(entry) in seen_names or probes.get(entry).state != 'reachable':
                         continue
                     entries.append(entry)
-                    seen_names.add(entry.normalized_name)
+                    seen_names.add(channel_key(entry))
                     added += 1
+            entries, duplicates_removed = deduplicate_transports(entries)
             report['outputs'][name] = {
                 'before': len(baseline.entries), 'after': len(entries),
                 'replaced': replaced, 'added': added,
+                'quality_upgraded': upgraded, 'duplicates_removed': duplicates_removed,
                 'header_repaired': header_repairs[name],
                 'protected_retained': sum(e.protected for e in baseline.entries),
             }
-            if len(entries) < len(baseline.entries):
-                raise UpdateError('channel_count_dropped')
+            if not coverage_preserved(baseline.entries, entries):
+                raise UpdateError('channel_coverage_dropped')
             text = render_playlist(Playlist(baseline.header, tuple(entries)))
             if len(parse_playlist(text).entries) != len(entries):
                 raise UpdateError('invalid_staged_playlist')
             # A no-op must preserve original bytes, including BOM/newline style.
-            proposed[name] = (originals[name] if not replaced and not added and not header_repairs[name]
+            proposed[name] = (originals[name] if not replaced and not added and not duplicates_removed and not header_repairs[name]
                               else text.encode('utf-8'))
         states = Counter(result.state for result in probes.cache.values())
         report['probes'] = {'checked': len(probes.cache), 'limit': probe_limit, **dict(states),
@@ -365,7 +404,19 @@ def run_update(root, config_path, report_dir, *, client=None, check='head', work
                             'new_deferred': sum(_probe_key(e) not in probes.cache for e in _unique_entries(c.entry for c in new_candidates))}
         if report['outputs'][SUPPLEMENT]['added'] > settings.get('max_added_channels', 200):
             raise UpdateError('new_channel_limit_exceeded')
-        changed = any(originals[name] != proposed[name] for name in OUTPUTS)
+        if feed_config['enabled']:
+            pool = [c.entry for c in candidates] + old_entries
+            observed = [(entry, probes.cache[_probe_key(entry)]) for entry in _unique_entries(pool)
+                        if _probe_key(entry) in probes.cache]
+            current_health = update_health(prior_health, observed, headers=_headers, now=now)
+            feed, feed_status = build_feed(pool, prior_feed, current_health, supported=_probeable,
+                                          headers=_headers, now=now, config=feed_config,
+                                          quality=quality_callback)
+            proposed[APP_PLAYLIST] = feed
+            proposed[APP_STATUS] = json_bytes(feed_status)
+            proposed[HEALTH_STATE] = json_bytes({'version': 1, 'entries': current_health})
+            report['app_feed'] = feed_status
+        changed = any(originals[name] != proposed[name] for name in proposed)
         if dry_run:
             report['status'] = 'dry_run'
         elif changed:

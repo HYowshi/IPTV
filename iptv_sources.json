@@ -4,7 +4,33 @@
   "legacy_file": "M3U_list.txt",
   "min_success_ratio": 0.2,
   "max_added_channels": 200,
+  "app_feed": {
+    "enabled": true,
+    "fresh_days": 3,
+    "stale_days": 7,
+    "hard_stale_days": 9,
+    "max_drop_ratio": 0.25
+  },
   "sources": [
+    {
+      "id": "all-in-one-http",
+      "url": "https://raw.githubusercontent.com/khanh71/All-In-One-IPTV/main/http-iptv.m3u",
+      "enabled": true,
+      "priority": 10,
+      "allow_new": true,
+      "header_mode": "merge_preamble",
+      "provenance": "User-selected khanh71/All-In-One-IPTV HTTP(S) channel catalog. Declared names and upstream ranking are not playback verification.",
+      "license": "No repository software license established; catalog reference only, no generator code copied."
+    },
+    {
+      "id": "all-in-one-udp",
+      "url": "https://raw.githubusercontent.com/khanh71/All-In-One-IPTV/main/iptv.m3u8",
+      "enabled": false,
+      "priority": 90,
+      "allow_new": false,
+      "provenance": "Reference-only multicast UDP catalog; requires a compatible provider network/player and cannot be validated by Internet HTTP HEAD.",
+      "license": "No repository software license established; catalog reference only."
+    },
     {
       "id": "iptv-org-vn",
       "url": "https://iptv-org.github.io/iptv/countries/vn.m3u",

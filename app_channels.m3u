@@ -1,0 +1,335 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/nfkmvAY.png",VTV1
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv1/master.m3u8
+
+#EXTINF:-1 tvg-id="vtv2hd" tvg-logo="https://i.postimg.cc/t15dyQX4/VTV2.png" group-title="VTV",VTV2
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv2/master.m3u8
+#EXTINF:-1 tvg-id="vtv3hd" tvg-logo="https://i.postimg.cc/7bc3qNyC/VTV3.png" group-title="VTV",VTV3
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv3/master.m3u8
+#EXTINF:-1 tvg-id="vtv4hd" tvg-logo="https://i.postimg.cc/8jGLm7cp/VTV4.png" group-title="VTV",VTV4
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv4/master.m3u8
+#EXTINF:-1 tvg-id="vtv5hd" tvg-logo="https://i.postimg.cc/xJ8m2Xxt/VTV5.png" group-title="VTV",VTV5
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv5/master.m3u8
+#EXTINF:-1 tvg-id="vtv5hdtnb" tvg-logo="https://i.postimg.cc/CnffRWV7/VTV5-TNB.png" group-title="VTV",VTV5 Tây Nam Bộ
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv5tnb/master.m3u8
+#EXTINF:-1 tvg-id="vtv5hdtn" tvg-logo="https://i.postimg.cc/PPYwTsyr/VTV5-TN.png" group-title="VTV",VTV5 Tây Nguyên
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv5tn/master.m3u8
+#EXTINF:-1 tvg-id="vtv6hd" tvg-logo="https://i.postimg.cc/tYQsrvj2/VTV6.png" group-title="VTV",VTV6
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv6/master.m3u8
+#EXTINF:-1 tvg-id="vtv7hd" tvg-logo="https://i.postimg.cc/xXgq10zj/VTV7.png" group-title="VTV",VTV7
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv7/master.m3u8
+#EXTINF:-1 tvg-id="vtv8hd" tvg-logo="https://i.postimg.cc/y3F84BKC/VTV8.png" group-title="VTV",VTV8
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv8/master.m3u8
+#EXTINF:-1 tvg-id="vtv9hd" tvg-logo="https://i.postimg.cc/SnQN5wtB/VTV9.png" group-title="VTV",VTV9
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv9/master.m3u8
+#EXTINF:-1 tvg-id="htv9hd" tvg-logo="https://i.imgur.com/6GSN524.png" group-title="HTV",HTV9
+https://vtvgoliveapp1-aws-plus-tn.vtvdigital.vn/aws-dp/hcmtv/playlist.m3u8
+#EXTINF:-1 tvg-id="caobang" tvg-logo="https://i.imgur.com/RUJmK5D.png" group-title="Địa phương",Cao Bằng
+http://luuchieu.truyenhinhso.vn/media/live/FEC4E26FBD78CE924E91BC03/index.m3u8
+#EXTINF:-1 group-title="Địa phương" tvg-logo="https://img-ali1.tv360.vn/image1/2023/05/16/03/1684183176485/baf863bc2690_640_360.png" tvg-id="langson",Lạng SƠn
+https://stream.langsontv.vn/live/285c78da0c246524c90917842f8de03bd21/playlist.m3u8
+#EXTINF:-1 tvg-id="thainguyen" tvg-logo="https://i.imgur.com/P3pbab8.png" group-title="Địa phương",Thái Nguyên
+https://streaming.thainguyentv.vn/hls/livestream.m3u8
+#EXTINF:-1 tvg-id="quangninh1" tvg-logo="https://i.imgur.com/KVia0uU.png" group-title="Địa phương",Quảng Ninh 1
+https://cdn.baoquangninh.vn/live/285f5e4256ea38d48eebdc6175909c847fe/chunklist.m3u8
+#EXTINF:-1 tvg-id="quangninh3" tvg-logo="https://i.imgur.com/AheAmMj.png" group-title="Địa phương",Quảng Ninh 3
+https://live.baoquangninh.vn/qtvlive/tv3live.m3u8
+#EXTINF:-1 tvg-id="bacninh" tvg-logo="https://i.postimg.cc/BjpqCL1S/BNTV.png" group-title="Địa phương",Bắc Ninh
+http://live-hq.evgcdn.net/live/285f5f227e988ab4445a2138091d3d62e8d/chunklist.m3u8
+#EXTINF:-1 tvg-id="laocai" tvg-logo="https://i.imgur.com/Vd0P0rx.png" group-title="Địa phương",Lào Cai
+https://live.baolaocai.vn/channel2/stream.m3u8
+#EXTINF:-1 tvg-id="phutho" tvg-logo="https://i.imgur.com/LXuRwJY.png" group-title="Địa phương",Phú Thọ
+http://luuchieu.truyenhinhso.vn/media/live/CE1E70274C63655E3F35FE4E/index.m3u8
+#EXTINF:-1 tvg-id="hanoi1" tvg-logo="https://i.postimg.cc/hvL15x02/Hanoi-TV1.png" group-title="Địa phương",Hà Nội 1
+http://luuchieu.truyenhinhso.vn/media/live/D8F673B9DBBAECC4D440A0B4/index.m3u8
+#EXTINF:-1 tvg-id="hanoi2" tvg-logo="https://i.postimg.cc/Nft4rJgS/Hanoi-TV2.png" group-title="Địa phương",Hà Nội 2
+http://luuchieu.truyenhinhso.vn/media/live/1FCC257A30175B8AC7BC4B3F/index.m3u8
+#EXTINF:-1 tvg-id="sonla" tvg-logo="https://i.postimg.cc/3JnLC20C/Snews.png" group-title="Địa phương",Sơn La
+https://cdn.sonlatv.vn/live/28595222e707a364251b8724717894baa46/chunklist.m3u8
+#EXTINF:-1 tvg-id="dienbien" tvg-logo="https://i.imgur.com/hMDRDxN.png" group-title="Địa phương",Điện Biên
+http://ott4.nethubtv.vn/live/dbientv/chunklist_2.m3u8
+#EXTINF:-1 tvg-id="laichau" tvg-logo="https://i.imgur.com/n02cvKQ.png" group-title="Địa phương",Lai Châu
+http://luuchieu.truyenhinhso.vn/media/live/AF157BFA0E9FE004C61AD76E/index.m3u8
+#EXTINF:-1 tvg-id="haiphong" tvg-logo="https://i.imgur.com/iq9JLb9.png" group-title="Địa phương",Hải Phòng
+http://luuchieu.truyenhinhso.vn/media/live/92B1DFD1EC042E0358662585/index.m3u8
+#EXTINF:-1 tvg-id="haiphong3" tvg-logo="https://i.imgur.com/FEvJhRf.png" group-title="Địa phương",Hải Phòng 3
+http://live-hq.evgcdn.net/live/28548ca35823d41426d8b3da7ed82bdab13/chunklist.m3u8
+#EXTINF:-1 tvg-id="hungyen" tvg-logo="https://i.imgur.com/fakTCLE.png" group-title="Địa phương",Hưng Yên
+http://live-hq.evgcdn.net/live/285f5449d7d7d2946e0bd2d54b7e60f25a4/chunklist.m3u8
+#EXTINF:-1 tvg-id="ninhbinh" tvg-logo="https://i.imgur.com/qHQTwJ9.png" group-title="Địa phương",Ninh Bình
+https://live.mediatech.vn/live/28597f8fd7ea5064d0f84ab00b3699dfd86/playlist.m3u8
+#EXTINF:-1 tvg-id="thanhhoa" tvg-logo="https://i.imgur.com/UwTCbZ5.png" group-title="Địa phương",Thanh Hóa
+http://cdnet-cdn-02.onsports.vn/hls/THANHHOATV/03.m3u8
+#EXTINF:-1 tvg-id="nghean" tvg-logo="https://i.postimg.cc/34pk2LsV/Logo-natv-2026.png" group-title="Địa phương",Nghệ An
+https://live.mediatech.vn/live/2859591eef2e92249b682db021f4247c364/playlist.m3u8
+#EXTINF:-1 tvg-id="hatinh" tvg-logo="https://i.imgur.com/sESKlNO.png" group-title="Địa phương",Hà Tĩnh
+http://ott3.nethubtv.vn/live/hatinhtv/chunklist_2.m3u8
+#EXTINF:-1 tvg-id="quangtri" tvg-logo="https://i.imgur.com/6qOelwt.png" group-title="Địa phương",Quảng Trị
+https://tructuyen.baoquangtri.vn:5443/LiveApp/streams/20VcR6dL2B9Krwob13486956694488871.m3u8
+#EXTINF:-1 tvg-id="danang1" tvg-logo="https://i.postimg.cc/8jwBQ42q/dnrt1.png" group-title="Địa phương",Đà Nẵng 1
+http://live-hq.evgcdn.net/live/285b59a111d76974225a8e3004bfc31a509/playlist.m3u8
+#EXTINF:-1 tvg-id="danang2" tvg-logo="https://i.postimg.cc/870Rs5Pm/dnrt2.png" group-title="Địa phương",Đà Nẵng 2
+http://live-hq.evgcdn.net/live/2859145290d0d7947ef88b6240123b62474/playlist.m3u8
+#EXTINF:-1 tvg-id="quangngai" tvg-logo="https://i.postimg.cc/pdnCmw7y/QNg-TV1.png" group-title="Địa phương",Quảng Ngãi 1
+https://live.mediatech.vn/live/285aaa79b4b265a457d81bb72bc32e2c114/playlist.m3u8
+#EXTINF:-1 tvg-id="quangngai2" tvg-logo="https://i.postimg.cc/0j90HbNC/QNg-TV2.png" group-title="Địa phương",Quảng Ngãi 2
+https://ott3.nethubtv.vn/live/bentretv/chunklist_2.m3u8
+#EXTINF:-1 tvg-id="khanhhoa" tvg-logo="https://i.postimg.cc/2qn7JYr6/KH.png" group-title="Địa phương",Khánh Hòa
+https://cdnbaokhanhhoa.com/live/1332e3a79e27_std.m3u8
+#EXTINF:-1 tvg-id="khanhhoa1" tvg-logo="https://i.postimg.cc/14vcbJhC/KH1.png" group-title="Địa phương",Khánh Hòa 1
+https://cdnbaokhanhhoa.com/live/90405a889081_std.m3u8
+#EXTINF:-1 tvg-id="daklak" tvg-logo="https://i.imgur.com/7CQqMeh.png" group-title="Địa phương",Đắk Lắk
+https://cdn.drt.vn/live/285a27750861b964c27af22091662a74f2f/playlist.m3u8
+#EXTINF:-1 tvg-id="lamdong1" tvg-logo="https://i.postimg.cc/f35Jkqv6/LD1.png" group-title="Địa phương",Lâm Đồng 1
+http://luuchieu.truyenhinhso.vn/media/live/60142775E3B8083AB9D76E29/index.m3u8
+#EXTINF:-1 tvg-id="lamdong2" tvg-logo="https://i.postimg.cc/n99zRFfP/LD2.png" group-title="Địa phương",Lâm Đồng 2
+http://luuchieu.truyenhinhso.vn/media/live/5609ACBAE41E5281B3F67282/index.m3u8
+#EXTINF:-1 tvg-id="tayninh1" tvg-logo="https://i.imgur.com/HFm3hbC.png" group-title="Địa phương",Tây Ninh
+https://live.mediatech.vn/live/2851dc2c9af68834814a89e61db0faee561/playlist.m3u8
+#EXTINF:-1 tvg-id="dongnai1" tvg-logo="https://i.postimg.cc/HJN6GzyV/DN1.png" group-title="Địa phương",Đồng Nai 1
+https://luuchieu.truyenhinhso.vn/media/live/6910E4E4CB9096DAFF1E917C/index.m3u8
+#EXTINF:-1 tvg-id="dongnai2" tvg-logo="https://i.postimg.cc/Mf75Q8r8/DN2.png" group-title="Địa phương",Đồng Nai 2
+https://luuchieu.truyenhinhso.vn/media/live/12935D096941E2BA0ABCCF41/index.m3u8
+#EXTINF:-1 tvg-id="dongthap1" tvg-logo="https://i.imgur.com/TqAz7ET.png" group-title="Địa phương",Đồng Tháp 1
+https://618b88f69e53b.streamlock.net/THDT/thdttv/playlist.m3u8
+#EXTINF:-1 tvg-id="dongthap2" tvg-logo="https://i.imgur.com/PfETBEp.png" group-title="Địa phương",Đồng Tháp 2
+https://618b88f69e53b.streamlock.net/THDT2/thdttv2/chunklist.m3u8
+#EXTINF:-1 tvg-id="vinhlong1hd" tvg-logo="https://i.imgur.com/q3fjpYc.png" group-title="Địa phương",Vĩnh Long 1
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/dp-vinhlong1tv/playlist_720p.m3u8
+#EXTINF:-1 tvg-id="cantho1" tvg-logo="https://i.imgur.com/F5OhQVa.png" group-title="Địa phương",Cần Thơ 1
+https://live.canthotv.vn/live/tv/chunklist.m3u8
+#EXTINF:-1 tvg-id="cantho2" tvg-logo="https://i.imgur.com/HqV3frO.png" group-title="Địa phương",Cần Thơ 2
+https://live.canthotv.vn/cs2/live.stream/chunklist.m3u8
+#EXTINF:-1 tvg-id="cantho3" tvg-logo="https://i.imgur.com/7FA1I1d.png" group-title="Địa phương",Cần Thơ 3
+https://live.canthotv.vn/cs3/tv/chunklist.m3u8
+#EXTINF:-1 tvg-id="camau" tvg-logo="https://i.imgur.com/ZKV1ok2.png" group-title="Địa phương",Cà Mau
+https://tv.ctvcamau.vn/live/tv/tv.m3u8
+#EXTINF:-1 group-title="HANOI TV" tvg-logo="https://i.imgur.com/Je3K25E.png" tvg-id="HanoiTV1.vn@SD",HanoiTV1 (720p)
+https://liveh34.vtvprime.vn/hls/HANOI1TV/index.m3u8
+#EXTINF:-1 group-title="Địa phương" tvg-logo="https://vtvgo-assets.vtvdigital.vn/assets/images/v2/channel/20250805/2025080516/CNUBvVy56R-DONGNAI1-THUMBNAIL-KENHVTVgo-500x281.webp" tvg-id="ĐN1.vn@HD",ĐN1 HD (1080p)
+https://vtvgolive-ott3.vtvdigital.vn/live/dongnai1tv/chunklist_2.m3u8
+#EXTINF:-1 group-title="Địa phương" tvg-logo="https://vtvgo-assets.vtvdigital.vn/assets/images/v2/channel/20250805/2025080516/RgEOYY7utX-DONGNAI2-THUMBNAIL-KENHVTVgo-500x281.webp" tvg-id="ĐN2.vn@HD",ĐN2 HD (1080p)
+https://vtvgolive-ott3.vtvdigital.vn/live/dongnai2tv/chunklist_2.m3u8
+#EXTINF:-1 group-title="Địa phương" tvg-logo="https://img-ali1.tv360.vn/image1/2024/10/07/16/1728292499129/aeb3499f5824_640_360.png" tvg-id="CaoBangTV.vn@SD",Cao Bằng TV (720p)
+https://stream.thingnet.vn/live/smil:CRTV.smil/chunklist.m3u8
+#EXTINF:-1 group-title="Địa phương" tvg-logo="https://i.imgur.com/gFfZvTW.png" tvg-id="DakLakTV.vn@HD",Đắk Lắk TV (720p)
+https://cdn.drt.vn/live/285a27750861b964c27af22091662a74f2f/chunklist.m3u8
+#EXTINF:-1 group-title="Địa phương" tvg-logo="https://i.ibb.co/XFX7yw0/logo2-1.png" tvg-id="DongThapTV.vn@SD",Đồng Tháp TV1 (720p)
+https://liveh34.vtvprime.vn/hls/DONGTHAPTV/index.m3u8
+#EXTINF:-1 group-title="Địa phương" tvg-logo="https://i.ibb.co/XFX7yw0/logo2-1.png" tvg-id="TienGiangTV.vn@SD",Đồng Tháp TV2 (540p)
+https://618b88f69e53b.streamlock.net/THDT2/thdttv2/chunklist.m3u8
+#EXTINF:-1 group-title="Địa phương" tvg-logo="https://img-ali1.tv360.vn/image1/2025/09/16/10/1757993795684/45f17a4f3b90_640_360.png" tvg-id="",Miền Tây
+https://618b88f69e53b.streamlock.net/THDT2/thdttv2/playlist.m3u8
+#EXTINF:-1 group-title="Địa phương" tvg-logo="https://i.imgur.com/TLvrDHa.png" tvg-id="LaoCaiTV.vn@HD",Lào Cai TV (1080p)
+https://live.baolaocai.vn/channel2/stream.m3u8
+#EXTINF:-1 group-title="Địa phương" tvg-logo="https://media.baoquangninh.vn/upload/files/logo/QTV1.jpg" tvg-id="quangninh1",QTV1 HD - Báo và PTTH Quảng Ninh
+https://cdn.baoquangninh.vn/live/285f5e4256ea38d48eebdc6175909c847fe/chunklist.m3u8
+#EXTINF:-1 group-title="Địa phương" tvg-logo=" https://i.ytimg.com/vi/cTNt-U1akXw/hq720.jpg" tvg-id="quangninh3",QTV3 HD - Báo và PTTH Quảng Ninh
+https://live.baoquangninh.vn/qtvlive/tv3live.m3u8
+#EXTINF:-1 group-title="Địa phương" tvg-logo="https://thainguyentv.vn/modules/frontend/themes/ptthtn/images/logo.png" tvg-id="ThaiNguyenTV.vn@SD",Thái Nguyên TV (720p)
+https://streaming.thainguyentv.vn/hls/livestream.m3u8
+#EXTINF:-1 group-title="Kênh thể thao" tvg-logo="https://image.xumo.com/v1/channels/channel/99991785/600x337.webp?type=channelTile" tvg-id="",BeIN Sports Xtra
+https://bein-esp-xumo.amagi.tv/playlistR1080p.m3u8
+#EXTINF:-1 group-title="Phim" tvg-logo="https://tvbaw-na.s3.us-west-1.amazonaws.com/hb/TVB%20Vietnam%20Banner_Side.jpg" tvg-id="tvbvn",TVB VIỆT NAM
+https://amg01868-amg01868c3-tvbanywhere-us-4491.playouts.now.amagi.tv/playlist1080p.m3u8
+#EXTINF:-1 group-title="Quốc Tế" tvg-logo="https://dtil.tmsimg.com/assets/s159135_ld_h15_aa.png?lock=720x540" tvg-id="",Al Jazeera English
+https://live-hls-web-aje-gcp.thehlive.com/AJE/01.m3u8
+#EXTINF:-1 group-title="Quốc Tế" tvg-logo="https://i.ytimg.com/vi/twB_6GV5AM8/hq720.jpg" tvg-id="",CGTN
+https://english-livebkali.cgtn.com/live/encgtn_0.m3u8
+#EXTINF:-1 group-title="Quốc Tế" tvg-logo="https://i.ytimg.com/vi/QbB9p0LDAyE/maxresdefault.jpg" tvg-id="",CGTN Documentary
+https://english-livebkali.cgtn.com/live/doccgtn_0.m3u8
+#EXTINF:-1 group-title="Quốc Tế" tvg-logo="https://m.media-amazon.com/images/I/81oryzEMf-L.png" tvg-id="",France 24
+https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8
+#EXTINF:-1 group-title="Quốc Tế" tvg-logo="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/425e1955860511.59ae62ac642ba.png" tvg-id="",TRT World
+https://tv-trtworld.medya.trt.com.tr/master_1080.m3u8
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/DOCUMENTARIOS/ANIMALPLANET.png",ANIMAL PLANET FHD
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/94203.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/DOCUMENTARIOS/ANIMALPLANET.png",ANIMAL PLANET FHD ALT
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/1479317.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/DOCUMENTARIOS/ANIMALPLANET.png",ANIMAL PLANET FHD H265
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/785135.m3u8
+
+#EXTINF:-1 tvg-id="594756" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/DOCUMENTARIOS/ANIMALPLANET.png",ANIMAL PLANET HD
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/94204.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/FILMESESERIES/AXN.png",AXN 4K
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/100711.m3u8
+
+#EXTINF:-1 tvg-id="AXN.br@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/AXN_logo_%282015%29.svg/960px-AXN_logo_%282015%29.svg.png",AXN Brazil 720p por1 Portuguese Movies  720P
+http://170.83.16.50/AXN/index.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/FILMESESERIES/AXN.png",AXN FHD ALT
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/1479389.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/FILMESESERIES/AXN.png",AXN FHD H265
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/785137.m3u8
+
+#EXTINF:-1 tvg-id="594716" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/FILMESESERIES/AXN.png",AXN HD
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/101975.m3u8
+
+#EXTINF:-1 tvg-id="AnimalPlanet.bg@SD" group-title="Kenh Giai Tri" tvg-logo="https://i.postimg.cc/pd0kmDgK/Animal-Planet-Logo-PNG12.png",Animal Planet Bulgaria
+http://213.91.179.28:8000/play/a05r
+
+#EXTINF:-1 tvg-id="AnimalPlanet.cz@SD" group-title="Kenh Giai Tri" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/5/5c/Animal_Planet_2018_%28Vertical%29.svg/revision/latest?cb=20190715124953",Animal Planet Czech Republic
+http://88.212.15.50/live/test_animal_planet_hd_hevc/playlist.m3u8
+
+#EXTINF:-1 tvg-id="AnimalPlanet.hu@SD" group-title="Kenh Giai Tri" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/3/30/Animal_Planet_2018_II.svg/revision/latest?cb=20191206182106",Animal Planet Hungary
+http://88.212.7.14/live/animal_hun/index.m3u8
+
+#EXTINF:-1 tvg-id="AnimalPlanet.in@HD" group-title="Kenh Giai Tri" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ANIMAL_PLANET/images/LOGO_HD/image.png",Animal Planet India HD 1080p eng1 English Documentary  1080P
+http://45.251.32.131:8096/ANIMAL_PLANET_HD/index.m3u8
+
+#EXTINF:-1 tvg-id="AnimalPlanet.uk@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png",Animal Planet United Kingdom 720p eng1 English Documentary  720P
+http://85.237.89.70:9590/uk-s/Animal-Planet-HD/index.m3u8
+
+#EXTINF:-1 tvg-id="492823" group-title="Kenh Giai Tri",CINEMA WORLD
+http://31.43.191.125:8080/restream/restream/34625
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/FILMESESERIES/CINEMAX.png",CINEMAX FHD
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/727325.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/FILMESESERIES/CINEMAX.png",CINEMAX FHD ALT
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/1479396.m3u8
+
+#EXTINF:-1 tvg-id="594803" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/FILMESESERIES/CINEMAX.png",CINEMAX HD
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/101984.m3u8
+
+#EXTINF:-1 tvg-id="Cinemax.cz@Czechia" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Cinemax_2016.svg/960px-Cinemax_2016.svg.png",Cinemax Czech Republic
+http://88.212.15.50/live/test_cinemax_hd_hevc/playlist.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/DISCOVERY/CHANNEL.png",DISCOVERY CHANNEL FHD
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/196480.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/DISCOVERY/CHANNEL.png",DISCOVERY CHANNEL FHD ALT
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/1479307.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/DISCOVERY/CHANNEL.png",DISCOVERY CHANNEL FHD H265
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/785150.m3u8
+
+#EXTINF:-1 tvg-id="492679" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/DISCOVERY/CHANNEL.png",DISCOVERY CHANNEL HD
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/196487.m3u8
+
+#EXTINF:-1 tvg-id="456519" group-title="Kenh Giai Tri" tvg-logo="https://raw.githubusercontent.com/luvadcz/piconsserver/refs/heads/main/discoverychannel.png",Discovery
+http://212.102.38.45/live/test_discovery_hd_hevc/playlist.m3u8
+
+#EXTINF:-1 tvg-id="456671" group-title="Kenh Giai Tri",Discovery Asia
+http://31.43.191.125:8080/restream/restream/34924
+
+#EXTINF:-1 tvg-id="DiscoveryChannel.bg@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png",Discovery Channel Bulgaria
+http://213.91.179.28:8000/play/a044
+
+#EXTINF:-1 tvg-id="DiscoveryChannel.cz@SD" group-title="Kenh Giai Tri" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/2/27/Discovery_Channel_2019_symbol.svg/revision/latest?cb=20210804150956",Discovery Channel Czech Republic
+http://88.212.15.50/live/test_discovery_hd_hevc/playlist.m3u8
+
+#EXTINF:-1 tvg-id="DiscoveryChannel.hu@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png",Discovery Channel Hungary
+http://88.212.7.14/live/discovery_hungary/index.m3u8
+
+#EXTINF:-1 tvg-id="DiscoveryChannel.in@HD" group-title="Kenh Giai Tri" tvg-logo="https://dtil.tmsimg.com/assets/s159106_ld_h15_aa.png?lock=720x540",Discovery Channel India HD 1080p eng4 English Entertainment  1080P
+http://45.251.32.131:8096/DISCOVERY_HD/index.m3u8
+
+#EXTINF:-1 tvg-id="DiscoveryChannel.it@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png",Discovery Channel Italy 1080p ita1 Italian Entertainment  1080P
+https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/DISCOVERYCHANNEL/CMAF/index.m3u8
+
+#EXTINF:-1 tvg-id="DiscoveryChannel.ru@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png",Discovery Channel Russia 1080p rus1 Russian Entertainment  1080P
+http://217.113.17.129/Discovery/index.m3u8
+
+#EXTINF:-1 tvg-id="DiscoveryChannel.uk@UK" group-title="Kenh Giai Tri" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb2401.png",Discovery Channel United Kingdom
+http://37.49.224.5/stream/11/index.m3u8
+
+#EXTINF:-1 tvg-id="DiscoveryChannel.uk@UK" group-title="Kenh Giai Tri" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb2401.png",Discovery Channel United Kingdom 720p eng4 English Entertainment  720P
+http://85.237.89.70:9590/uk-s/Discovery-Channel/index.m3u8
+
+#EXTINF:-1 tvg-id="DiscoveryChannel.us@East" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png",Discovery Channel United States 1080p eng4 English Entertainment  1080P
+http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8
+
+#EXTINF:-1 tvg-id="579510" group-title="Kenh Giai Tri",Fashion TV HD
+#EXTGRP:Развлекательные
+http://1f93dd99.cbilant.com/iptv/FM2YENVSTBPDB8TVMWRDHWGP/2045/index.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/HBO/HBO.png",HBO FHD
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/784732.m3u8
+
+#EXTINF:-1 tvg-id="HBO.cz@SD" group-title="Kenh Giai Tri" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/a/a9/HBO_Silver_glossy_logo.svg/revision/latest?cb=20260529155924",HBO Czech Republic
+http://88.212.15.50/live/test_hbo_hd_hevc/playlist.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/HBO/HBO.png",HBO FAMILY FHD
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/784729.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/HBO/HBO.png",HBO FAMILY FHD H265
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/785176.m3u8
+
+#EXTINF:-1 tvg-id="594721" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/HBO/HBO.png",HBO FAMILY HD
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/784730.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/HBO/HBO.png",HBO Family FHD ALT
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/1479286.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/HBO/HBO.png",HBO FHD ALT
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/1479289.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/HBO/HBO.png",HBO FHD H265
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/785177.m3u8
+
+#EXTINF:-1 tvg-id="594804" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/HBO/HBO.png",HBO HD
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/784747.m3u8
+
+#EXTINF:-1 tvg-id="465255" group-title="Kenh Giai Tri",HBO HITS
+http://31.43.191.125:8080/restream/restream/34540
+
+#EXTINF:-1 tvg-id="HBOHits.us@East" group-title="Kenh Giai Tri" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/HBO_Hits_Logo.svg/960px-HBO_Hits_Logo.svg.png",HBO Hits 720p  720P
+http://tvsen7.aynascope.net/hbo2/index.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/HBO/HBO.png",HBO SIGNATURE FHD
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/784740.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/HBO/HBO.png",HBO SIGNATURE FHD ALT
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/1479301.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/HBO/HBO.png",HBO SIGNATURE FHD H265
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/785180.m3u8
+
+#EXTINF:-1 tvg-id="594725" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/HBO/HBO.png",HBO SIGNATURE HD
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/784741.m3u8
+
+#EXTINF:-1 tvg-id="HBO.us@East" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/HBO_logo.svg/960px-HBO_logo.svg.png",HBO United States 720p  720P
+http://tvsen7.aynascope.net/hbo/index.m3u8
+
+#EXTINF:-1 tvg-id="577035" group-title="Kenh Giai Tri",National Geographic
+#EXTGRP:Познавательные
+http://1f93dd99.cbilant.com/iptv/FM2YENVSTBPDB8TVMWRDHWGP/14000/index.m3u8
+
+#EXTINF:-1 tvg-id="577106" group-title="Kenh Giai Tri",National Geographic HD
+#EXTGRP:Познавательные
+http://1f93dd99.cbilant.com/iptv/FM2YENVSTBPDB8TVMWRDHWGP/14001/index.m3u8
+
+#EXTINF:-1 tvg-id="NationalGeographic.mx@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",National Geographic Mexico 1080p spa6 Spanish Documentary  1080P
+http://138.121.15.230:9002/NAT-GEO/index.m3u8
+
+#EXTINF:-1 tvg-id="NationalGeographic.us@East" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",National Geographic United States 1080p eng8 English Documentary  1080P
+http://23.237.104.106:8080/USA_NAT_GEO/index.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri",OUTDOOR
+http://31.43.191.125:8080/restream/restream/141145
+
+#EXTINF:-1 tvg-id="524153" group-title="Kenh Giai Tri" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/refs/heads/main/countries/united-states/outdoor-channel-us.png",Outdoor Channel
+http://23.237.104.106:8080/USA_OUTDOOR/index.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh VTV" tvg-logo="https://i.imgur.com/mIUWkDx.png",VTV5 Ty Nam B
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv5tnb/master.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/FILMESESERIES/WARNER.png",WARNER CHANNEL FHD
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/102029.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/FILMESESERIES/WARNER.png",WARNER CHANNEL FHD ALT
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/1479455.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kenh Giai Tri" tvg-logo="http://newlvbx.xyz/logos/FILMESESERIES/WARNER.png",WARNER CHANNEL FHD H265
+http://zymv.shop:80/live/ven11q3dgd02/55219969669/785223.m3u8
+
+#EXTINF:-1 tvg-id="456652" group-title="Kenh Giai Tri",WARNER TV
+http://31.43.191.125:8080/restream/restream/34603
+
+#EXTINF:-1 tvg-id="WarnerTV.ro@SD" group-title="Kenh Giai Tri" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Warner2018LA.png/960px-Warner2018LA.png",Warner TV Romania 576i eng13 English Movies
+http://91.235.165.117:8001/play/a08h/index.m3u8

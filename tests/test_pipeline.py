@@ -7,6 +7,7 @@ from unittest.mock import patch
 from iptv_updater.network import CatalogError, HealthResult
 from iptv_updater.pipeline import run_update
 from iptv_updater.playlist import parse_playlist
+from iptv_updater.selection import Quality
 
 
 def catalog(*entries):
@@ -260,6 +261,91 @@ class PipelineTests(unittest.TestCase):
         self.assertIn('baseline_changed_during_update', report['reasons'])
         self.assertEqual(self.output(), external)
         self.assertEqual(self.output('Vietnam_HBO_Final.m3u'), self.base)
+
+    def test_same_channel_quality_labels_can_match_and_upgrade_when_both_reachable(self):
+        old = catalog(('news.vn', 'Tin tức 1 HD', self.old))
+        for name in ('IPTV_Master.m3u', 'Vietnam_HBO_Final.m3u'):
+            (self.root / name).write_text(old, encoding='utf-8')
+        report, _ = self.run_pipeline(catalog(('news.vn', 'Tin tức 1 FHD', self.new)), {
+            self.old: HealthResult('reachable', 'http_success', 200),
+            self.new: HealthResult('reachable', 'http_success', 200),
+        })
+        self.assertIn(self.new, self.output())
+        self.assertEqual(report['outputs']['IPTV_Master.m3u']['quality_upgraded'], 1)
+        self.assertEqual(report['outputs']['Vietnam_HBO_Final.m3u']['added'], 0)
+
+    def test_exact_transport_duplicates_are_removed_with_channel_coverage_preserved(self):
+        duplicate = self.base + self.base.split('\n', 1)[1]
+        (self.root / 'Vietnam_HBO_Final.m3u').write_text(duplicate, encoding='utf-8')
+        report, _ = self.run_pipeline()
+        counts = report['outputs']['Vietnam_HBO_Final.m3u']
+        self.assertEqual(counts['before'], 2)
+        self.assertEqual(counts['after'], 1)
+        self.assertEqual(counts['duplicates_removed'], 1)
+
+    def test_existing_working_alternate_can_rescue_a_dead_primary(self):
+        alternate = catalog(('news.vn', 'Tin tức 1', self.new))
+        (self.root / 'Vietnam_HBO_Final.m3u').write_text(alternate, encoding='utf-8')
+        report, _ = self.run_pipeline(self.base, {
+            self.old: HealthResult('unreachable', 'not_found', 404),
+            self.new: HealthResult('reachable', 'http_success', 200),
+        })
+        self.assertIn(self.new, self.output())
+
+    def test_curated_feed_persists_hashed_health_and_removes_confirmed_dead(self):
+        self.settings['app_feed'] = {'enabled': True}
+        live = HealthResult('reachable', 'ok', 200)
+        report, _ = self.run_pipeline(health={self.old: live})
+        self.assertEqual(report['status'], 'updated')
+        feed = self.output('app_channels.m3u')
+        self.assertEqual(len(parse_playlist(feed).entries), 1)
+        safe = (self.root / '.iptv-state/health.json').read_text()
+        for private in ('PRIVATE', 'channel.invalid', 'Tin tức 1'):
+            self.assertNotIn(private, safe)
+        report, _ = self.run_pipeline(health={self.old: HealthResult('unknown', 'forbidden', 403)})
+        self.assertEqual(len(parse_playlist(self.output('app_channels.m3u')).entries), 1)
+        self.assertEqual(report['app_feed']['stale_channels'], 1)
+        report, _ = self.run_pipeline(health={self.old: HealthResult('unreachable', 'gone', 410)})
+        self.assertEqual(len(parse_playlist(self.output('app_channels.m3u')).entries), 0)
+        self.assertIn(self.old, self.output())
+
+    def test_curated_feed_dry_run_never_creates_publication_or_health_state(self):
+        self.settings['app_feed'] = {'enabled': True}
+        report, _ = self.run_pipeline(health={self.old: HealthResult('reachable', 'ok', 200)}, dry_run=True)
+        self.assertEqual(report['app_feed']['channel_count'], 1)
+        for path in ('app_channels.m3u', 'catalog-status.json', '.iptv-state/health.json'):
+            self.assertFalse((self.root / path).exists())
+
+    def test_quality_callback_is_used_by_archive_and_curated_selection(self):
+        self.settings['app_feed'] = {'enabled': True}
+        def quality(row):
+            height = 1080 if row.url == self.new else 720
+            return Quality(height, 25, None, 'h264', f'{height}p', 'manifest_metadata')
+        report, _ = self.run_pipeline(catalog(('news.vn', 'Tin tức 1', self.new)), {
+            self.old: HealthResult('reachable', 'ok', 200),
+            self.new: HealthResult('reachable', 'ok', 200),
+        }, quality_callback=quality)
+        self.assertIn(self.new, self.output())
+        self.assertIn(self.new, self.output('app_channels.m3u'))
+        self.assertEqual(report['outputs']['IPTV_Master.m3u']['quality_upgraded'], 1)
+
+    def test_curated_publication_failure_rolls_back_archives_and_new_files(self):
+        import os
+        self.settings['app_feed'] = {'enabled': True}
+        replace = os.replace
+        def fail_status(src, dst):
+            if Path(dst).name == 'catalog-status.json':
+                raise OSError('synthetic write failure')
+            return replace(src, dst)
+        with patch('iptv_updater.pipeline.os.replace', side_effect=fail_status):
+            report, _ = self.run_pipeline(catalog(('news.vn', 'Tin tức 1', self.new)), {
+                self.old: HealthResult('unreachable', 'not_found', 404),
+                self.new: HealthResult('reachable', 'ok', 200),
+            })
+        self.assertEqual(report['status'], 'blocked')
+        self.assertEqual(self.output(), self.base)
+        self.assertFalse((self.root / 'app_channels.m3u').exists())
+        self.assertFalse((self.root / '.iptv-state/health.json').exists())
 
 
 if __name__ == '__main__':

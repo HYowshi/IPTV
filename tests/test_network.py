@@ -102,6 +102,30 @@ class CatalogClientTests(unittest.TestCase):
             self.assertEqual((result.state, result.reason, result.status), ('unknown', 'redirect', 302))
             self.assertEqual([(method, path) for method, path, _ in calls], [('HEAD', '/start')])
 
+    def test_opted_in_redirects_keep_head_and_never_fetch_media(self):
+        routes = {'/start': (302, {'Location': '/final'}, b''), '/final': catalog_reply()}
+        with server(routes) as (base, calls):
+            result = CatalogClient(head_redirects=5, retries=0).head(base + '/start')
+            self.assertEqual((result.state, result.status), ('reachable', 200))
+            self.assertEqual([(method, path) for method, path, _ in calls], [('HEAD', '/start'), ('HEAD', '/final')])
+
+    def test_opted_in_redirect_loop_and_unsafe_scheme_are_bounded(self):
+        routes = {'/loop': (302, {'Location': '/loop'}, b''),
+                  '/unsafe': (301, {'Location': 'file:///private'}, b'')}
+        with server(routes) as (base, calls):
+            client = CatalogClient(head_redirects=2, retries=0)
+            self.assertEqual(client.head(base + '/loop').reason, 'redirect_limit')
+            self.assertEqual(client.head(base + '/unsafe').reason, 'unsafe_redirect')
+            self.assertEqual(len(calls), 4)
+            self.assertTrue(all(method == 'HEAD' for method, _, _ in calls))
+
+    def test_head_redirect_with_sensitive_headers_to_other_origin_stays_unknown(self):
+        with server({'/target': catalog_reply()}) as (other, target_calls):
+            with server({'/start': (302, {'Location': other + '/target'}, b'')}) as (base, _):
+                result = CatalogClient(head_redirects=5).head(base + '/start', headers={'X-Access': 'PRIVATE'})
+                self.assertEqual((result.state, result.reason), ('unknown', 'unsafe_redirect'))
+                self.assertEqual(target_calls, [])
+
     def test_unsupported_probe_scheme_is_inconclusive(self):
         result = CatalogClient().head('udp://239.1.1.1:1234')
         self.assertEqual((result.state, result.reason, result.status), ('unknown', 'unsupported_scheme', None))

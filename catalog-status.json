@@ -1,0 +1,21 @@
+{
+  "channel_count": 134,
+  "drop_guard_retained": 0,
+  "fresh_channels": 134,
+  "policy": {
+    "fresh_days": 3,
+    "hard_stale_days": 9,
+    "max_drop_ratio": 0.25,
+    "stale_days": 7
+  },
+  "previous_channel_count": 0,
+  "stale_channels": 0,
+  "suppressed_transports": {
+    "confirmed_unreachable": 155,
+    "never_confirmed": 604,
+    "protected_or_unsupported": 141
+  },
+  "updated_at_utc": "2027-01-01T07:52:11+00:00",
+  "verification": "HTTP HEAD reachability; playback is not verified",
+  "version": 1
+}

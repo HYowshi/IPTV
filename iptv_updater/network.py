@@ -136,7 +136,7 @@ def _safe_transport_reason(error):
 
 
 class CatalogClient:
-    def __init__(self, timeout=8, max_bytes=4 * 1024 * 1024, retries=1, per_host=2):
+    def __init__(self, timeout=8, max_bytes=4 * 1024 * 1024, retries=1, per_host=2, head_redirects=0):
         if not isinstance(timeout, (float, int)) or not math.isfinite(timeout) or timeout <= 0:
             raise ValueError('timeout must be positive and finite')
         if not isinstance(max_bytes, int) or max_bytes <= 0:
@@ -145,10 +145,13 @@ class CatalogClient:
             raise ValueError('per_host must be a positive integer')
         if not isinstance(retries, int) or retries < 0:
             raise ValueError('retries must be a nonnegative integer')
+        if type(head_redirects) is not int or not 0 <= head_redirects <= 5:
+            raise ValueError('head_redirects must be between zero and five')
         self.timeout = timeout
         self.max_bytes = max_bytes
         self.retries = min(retries, 2)
         self.per_host = per_host
+        self.head_redirects = head_redirects
         self._semaphores = {}
         self._semaphore_lock = threading.Lock()
         self._opener = build_opener(_NoRedirect(), HTTPSHandler(context=ssl.create_default_context()))
@@ -306,15 +309,33 @@ class CatalogClient:
                         or key.lower() in ('host', 'content-length', 'transfer-encoding', 'connection', 'proxy-authorization')):
                     raise CatalogError('invalid_headers')
                 request_headers[key] = value
-        with self._response(current, origin, 'HEAD', request_headers) as response:
-            status = response.status
-            retry_after = _retry_after(response.headers)
-            if 200 <= status < 300:
-                content_type = response.headers.get_content_type().lower() if response.headers.get('Content-Type') else ''
-                if content_type in _ERROR_TYPES or content_type.endswith('+json'):
-                    return HealthResult('unknown', 'error_content', status), retry_after
-                return HealthResult('reachable', 'ok', status), retry_after
-            if status in _REDIRECT_STATUSES:
-                return HealthResult('unknown', 'redirect', status), retry_after
-            state = 'unreachable' if status in (404, 410) else 'unknown'
-            return HealthResult(state, _status_reason(status), status), retry_after
+        for redirect_number in range(self.head_redirects + 1):
+            with self._response(current, origin, 'HEAD', request_headers) as response:
+                status = response.status
+                retry_after = _retry_after(response.headers)
+                if status in _REDIRECT_STATUSES:
+                    if not self.head_redirects:
+                        return HealthResult('unknown', 'redirect', status), retry_after
+                    if redirect_number == self.head_redirects:
+                        return HealthResult('unknown', 'redirect_limit', status), retry_after
+                    location = response.headers.get('Location')
+                    if not location:
+                        return HealthResult('unknown', 'unsafe_redirect', status), retry_after
+                    try:
+                        target, next_origin, target_auth = _prepare_url(urljoin(current, location))
+                    except (CatalogError, ValueError):
+                        return HealthResult('unknown', 'unsafe_redirect', status), retry_after
+                    safe_headers = {'user-agent', 'accept', 'accept-encoding'}
+                    has_sensitive = any(key.lower() not in safe_headers for key in request_headers)
+                    if (target_auth is not None or (origin[0] == 'https' and next_origin[0] != 'https')
+                            or (origin != next_origin and has_sensitive)):
+                        return HealthResult('unknown', 'unsafe_redirect', status), retry_after
+                    current, origin = target, next_origin
+                    continue
+                if 200 <= status < 300:
+                    content_type = response.headers.get_content_type().lower() if response.headers.get('Content-Type') else ''
+                    if content_type in _ERROR_TYPES or content_type.endswith('+json'):
+                        return HealthResult('unknown', 'error_content', status), retry_after
+                    return HealthResult('reachable', 'ok', status), retry_after
+                state = 'unreachable' if status in (404, 410) else 'unknown'
+                return HealthResult(state, _status_reason(status), status), retry_after
