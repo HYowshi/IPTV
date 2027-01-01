@@ -28,6 +28,9 @@ src-tauri/.cargo/
 # Cache & temp
 *.zip
 phimtv-release.b64
+__pycache__/
+*.py[cod]
+.iptv-update/
 
 # VS Code local settings
 .vscode/
