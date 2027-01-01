@@ -1,21 +1,21 @@
 {
-  "channel_count": 134,
+  "channel_count": 155,
   "drop_guard_retained": 0,
-  "fresh_channels": 134,
+  "fresh_channels": 149,
   "policy": {
     "fresh_days": 3,
     "hard_stale_days": 9,
     "max_drop_ratio": 0.25,
     "stale_days": 7
   },
-  "previous_channel_count": 0,
-  "stale_channels": 0,
+  "previous_channel_count": 134,
+  "stale_channels": 6,
   "suppressed_transports": {
-    "confirmed_unreachable": 155,
-    "never_confirmed": 604,
+    "confirmed_unreachable": 177,
+    "never_confirmed": 737,
     "protected_or_unsupported": 141
   },
-  "updated_at_utc": "2027-01-01T07:52:11+00:00",
+  "updated_at_utc": "2027-01-01T22:33:48+00:00",
   "verification": "HTTP HEAD reachability; playback is not verified",
   "version": 1
 }
